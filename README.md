@@ -4,9 +4,9 @@ An advanced, responsive 3D and 2D ecosystem and panorama explorer built with Flu
 
 ## Key Features
 
-- **3D & 2D Biome Navigation**: Switch dynamically between global environments like Jungle Forests, Ocean Floors, Cloud Forests, and Seagrass Meadows. Every scene has its own page, opened with the textured "More" button next to the scene name.
-- **Multi-Page Application**: Home overview, Main scene viewer, Metrics, Scenes (responsive grid), Pictures, Videos, Videos Vimeo, About, Contact, App Dev Services, Coding Agenda, Notes, Chart, PDF Library and Admin. Each page has a breadcrumb, a live date/clock with latitude and longitude, a QR code (bottom-right) and a grey 80% loading overlay with a gradient spinner.
-- **Six-Language UI with light/dark Mode**: English, Español, Deutsch, हिन्दी, العربية and Français from one merged string table (`app_strings.dart`, built from the former `.arb` files), plus a Material light/dark switch. Arabic renders right-to-left.
+- **3D & 2D Biome Navigation**: Switch dynamically between global environments like Canopy Epiphytic, Flora, Meadow, Subsurface Conveyance, etc. Every scene has its own page, opened with the textured "More" button next to the scene name.
+- **Multi-Page Application**: Home overview, Main scene viewer, Metrics, Scenes (responsive grid), Scenery (sprites as circle avatars), Pictures, Videos, Videos Vimeo, About, Contact, App Dev Services, Coding Agenda, Notes, Chart, PDF Library and Admin. Each page has a breadcrumb, a live date/clock with latitude and longitude, a QR code (bottom-right) and a grey 80% loading overlay with a gradient spinner.
+- **Language UI with light/dark Mode**: English, Español, Deutsch, हिन्दी, العربية and Français from one merged string table (`app_strings.dart`, built from the former `.arb` files), plus a Material light/dark switch. Arabic renders right-to-left.
 - **Transparent Sprite Sheet Overlays**: Dynamic multi-frame sprite animations (`sprite-01.png` to `sprite--07.png`) mapped smoothly behind 3D models with transparent channels.
 - **Media Galleries**: A vertical parallax picture carousel with pinch and double-tap zoom (animated GIF on double tap), seven autoplaying muted local videos with fullscreen, and seven Vimeo players.
 - **Booking Agenda to Charts**: Pick a date, time (spinner time picker) and service type (React Native, Android, iOS, SwiftUI, Flutter, .NET), add notes, and the saved booking is drawn as ten charts: line, histogram, stacked area, bubble, 3D columns, pie, word cloud, flowchart, multi-axis and scatter.
@@ -159,10 +159,30 @@ dart run sqflite_common_ffi_web:setup
 flutter build web --release
 ```
 
+## Scenery page, repository explorer and rate banner
 
+- **Scenery** (`pages/scenery.dart`, `widgets/scenery_avatar.dart`): each scene sprite is a circle avatar built with `octo_image` (`OctoImage.fromSet` with `OctoSet.circleAvatar`). The sprite files are 6 x 4 sheets, so the avatar crops the first frame; a coloured circle with the scene initial shows while loading or on error.
+- **Repository explorer** (`widgets/repo_explorer.dart`): every page has the app's repository structure at the left, built with `directory_tree`. It is pinned on screens 960 px wide or more and opens from the tree icon in the app bar on narrow ones. Tapping a page file opens that page; the box searches file names.
+- **Rate banner** (`widgets/rate_banner.dart`): a closable "Rate settings" banner slides up from the bottom of every page. It is a `flutter_survey` question whose answer is a `flutter_rating_bar` with cookie-shaped items (`MaterialShapes.cookie9Sided`).
+- **Static server** (`bin/server.dart`): serves `build/web` with `shelf_virtual_directory`, with `index.html` as fallback for page paths such as `/scenery`.
 
+```sh
+flutter pub get
+flutter build web --release
+dart run bin/server.dart
+```
 
+## Sending the survey and questionnaire
 
+Both forms send their answers to the email address typed into the form, by [EmailJS](https://www.emailjs.com).
+The email service and a template that uses `{{to_email}}` as recipient and `{{subject}}` / `{{message}}` as content has been created.
+
+```sh
+flutter build web --release \
+  --dart-define=EMAILJS_SERVICE_ID=service_xxx \
+  --dart-define=EMAILJS_TEMPLATE_ID=template_xxx \
+  --dart-define=EMAILJS_PUBLIC_KEY=xxxx
+```
 
 
 

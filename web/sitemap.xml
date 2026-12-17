@@ -1,98 +1,113 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
     <url>
-        <loc>https://animation-panoramas-website.onrender.com</loc>
+        <loc>https://scenery-attributive.vercel.app</loc>
         <changefreq>weekly</changefreq>
         <priority>1.0</priority>
     </url>
     <url>
-        <loc>https://animation-panoramas-website.onrender.com/home</loc>
+        <loc>https://scenery-attributive.vercel.app/home</loc>
         <changefreq>weekly</changefreq>
         <priority>0.7</priority>
     </url>
     <url>
-        <loc>https://animation-panoramas-website.onrender.com/metrics</loc>
+        <loc>https://scenery-attributive.vercel.app/metrics</loc>
         <changefreq>weekly</changefreq>
         <priority>0.7</priority>
     </url>
     <url>
-        <loc>https://animation-panoramas-website.onrender.com/scenes</loc>
+        <loc>https://scenery-attributive.vercel.app/scenes</loc>
         <changefreq>weekly</changefreq>
         <priority>0.7</priority>
     </url>
     <url>
-        <loc>https://animation-panoramas-website.onrender.com/pictures</loc>
+        <loc>https://scenery-attributive.vercel.app/scenery</loc>
         <changefreq>weekly</changefreq>
         <priority>0.7</priority>
     </url>
     <url>
-        <loc>https://animation-panoramas-website.onrender.com/videos</loc>
+        <loc>https://scenery-attributive.vercel.app/pictures</loc>
         <changefreq>weekly</changefreq>
         <priority>0.7</priority>
     </url>
     <url>
-        <loc>https://animation-panoramas-website.onrender.com/videos-vimeo</loc>
+        <loc>https://scenery-attributive.vercel.app/videos</loc>
         <changefreq>weekly</changefreq>
         <priority>0.7</priority>
     </url>
     <url>
-        <loc>https://animation-panoramas-website.onrender.com/about</loc>
+        <loc>https://scenery-attributive.vercel.app/videos-vimeo</loc>
         <changefreq>weekly</changefreq>
         <priority>0.7</priority>
     </url>
     <url>
-        <loc>https://animation-panoramas-website.onrender.com/contact</loc>
+        <loc>https://scenery-attributive.vercel.app/about</loc>
         <changefreq>weekly</changefreq>
         <priority>0.7</priority>
     </url>
     <url>
-        <loc>https://animation-panoramas-website.onrender.com/app-dev-services</loc>
+        <loc>https://scenery-attributive.vercel.app/contact</loc>
         <changefreq>weekly</changefreq>
         <priority>0.7</priority>
     </url>
     <url>
-        <loc>https://animation-panoramas-website.onrender.com/coding-agenda</loc>
+        <loc>https://scenery-attributive.vercel.app/app-dev-services</loc>
         <changefreq>weekly</changefreq>
         <priority>0.7</priority>
     </url>
     <url>
-        <loc>https://animation-panoramas-website.onrender.com/notes</loc>
+        <loc>https://scenery-attributive.vercel.app/coding-agenda</loc>
         <changefreq>weekly</changefreq>
         <priority>0.7</priority>
     </url>
     <url>
-        <loc>https://animation-panoramas-website.onrender.com/chart</loc>
+        <loc>https://scenery-attributive.vercel.app/notes</loc>
         <changefreq>weekly</changefreq>
         <priority>0.7</priority>
     </url>
     <url>
-        <loc>https://animation-panoramas-website.onrender.com/pdf-library</loc>
+        <loc>https://scenery-attributive.vercel.app/chart</loc>
         <changefreq>weekly</changefreq>
         <priority>0.7</priority>
     </url>
     <url>
-        <loc>https://animation-panoramas-website.onrender.com/admin</loc>
+        <loc>https://scenery-attributive.vercel.app/pdf-library</loc>
         <changefreq>weekly</changefreq>
         <priority>0.7</priority>
     </url>
     <url>
-        <loc>https://animation-panoramas-website.onrender.com/precipitation</loc>
+        <loc>https://scenery-attributive.vercel.app/admin</loc>
+        <changefreq>weekly</changefreq>
+        <priority>0.7</priority>
+    </url>
+    <url>
+        <loc>https://scenery-attributive.vercel.app/precipitation</loc>
         <changefreq>weekly</changefreq>
         <priority>0.8</priority>
     </url>
     <url>
-        <loc>https://animation-panoramas-website.onrender.com/temperature</loc>
+        <loc>https://scenery-attributive.vercel.app/temperature</loc>
         <changefreq>weekly</changefreq>
         <priority>0.8</priority>
     </url>
     <url>
-        <loc>https://animation-panoramas-website.onrender.com/vegetation</loc>
+        <loc>https://scenery-attributive.vercel.app/vegetation</loc>
         <changefreq>weekly</changefreq>
         <priority>0.8</priority>
     </url>
     <url>
-        <loc>https://animation-panoramas-website.onrender.com/drought</loc>
+        <loc>https://scenery-attributive.vercel.app/drought</loc>
         <changefreq>weekly</changefreq>
         <priority>0.8</priority>
+    </url>
+    <url>
+        <loc>https://scenery-attributive.vercel.app/survey</loc>
+        <changefreq>weekly</changefreq>
+        <priority>0.7</priority>
+    </url>
+    <url>
+        <loc>https://scenery-attributive.vercel.app/questionnaire</loc>
+        <changefreq>weekly</changefreq>
+        <priority>0.7</priority>
     </url>
 </urlset>

@@ -14,6 +14,8 @@ import '../l10n/app_strings.dart';
 import '../models/ecosystem.dart';
 import '../pages_registry.dart';
 import 'animated_switcher_translation.dart';
+import 'rate_banner.dart';
+import 'repo_explorer.dart';
 import 'snack.dart';
 
 class PageShell extends StatefulWidget {
@@ -104,6 +106,9 @@ class _PageShellState extends State<PageShell> {
     final eco = widget.ecosystem ?? getEcosystems().first;
     final loading = _booting || widget.busy;
     final trail = [context.tr('home'), ...widget.crumbs];
+    // Wide screens pin the repository explorer at the left; narrow ones use a drawer.
+    final wide = MediaQuery.sizeOf(context).width >= 960;
+    final content = _buildContent(context, eco, loading, trail);
     return Scaffold(
       appBar: AppBar(
         leading: Navigator.of(context).canPop()
@@ -119,6 +124,14 @@ class _PageShellState extends State<PageShell> {
           Expanded(child: AutoSizeText(widget.title, maxLines: 1, minFontSize: 12)),
         ]),
         actions: [
+          if (!wide)
+            Builder(
+              builder: (c) => IconButton(
+                tooltip: c.tr('explorer'),
+                icon: const Icon(Icons.account_tree_outlined),
+                onPressed: () => Scaffold.of(c).openDrawer(),
+              ),
+            ),
           // Manual trigger for the SmartSnack messages (they also appear automatically on every page).
           IconButton(
             tooltip: context.tr('Notifications'),
@@ -136,9 +149,23 @@ class _PageShellState extends State<PageShell> {
           ),
         ],
       ),
+      drawer: wide
+          ? null
+          : Drawer(child: RepoExplorer(currentSlug: widget.slug, closeOnSelect: true)),
       endDrawer: _AppDrawer(currentSlug: widget.slug),
       bottomNavigationBar: widget.bottom,
-      body: Stack(children: [
+      body: wide
+          ? Row(children: [
+              SizedBox(width: 280, child: RepoExplorer(currentSlug: widget.slug)),
+              const VerticalDivider(width: 1),
+              Expanded(child: content),
+            ])
+          : content,
+    );
+  }
+
+  Widget _buildContent(BuildContext context, Ecosystem eco, bool loading, List<String> trail) {
+    return Stack(children: [
         Column(children: [
           Padding(
             padding: const EdgeInsets.fromLTRB(12, 8, 12, 0),
@@ -171,6 +198,7 @@ class _PageShellState extends State<PageShell> {
           _buildGlobalFooter(context),
         ]),
         Positioned(right: 12, bottom: 12, child: QrBox(data: widget.slug == 'main' ? baseUrl : '$baseUrl/${widget.slug}')),
+        const Positioned(left: 12, right: 104, bottom: 56, child: RateBanner()),
         if (loading)
           Positioned.fill(
             child: AbsorbPointer(
@@ -180,8 +208,7 @@ class _PageShellState extends State<PageShell> {
               ),
             ),
           ),
-      ]),
-    );
+      ]);
   }
 }
 
