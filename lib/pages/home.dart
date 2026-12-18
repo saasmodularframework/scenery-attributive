@@ -73,7 +73,7 @@ class _HomePageState extends State<HomePage> {
     final e = list[_i];
     return PageShell(
       slug: 'main',
-      title: 'Ecosystem Viewer',
+      title: 'Scenery Attributive',
       ecosystem: e,
       child: Stack(fit: StackFit.expand, children: [
         AnimatedContainer(

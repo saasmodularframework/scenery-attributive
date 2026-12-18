@@ -61,7 +61,7 @@ class AppRoute {
 const seo = SeoConfig(
   baseUrl: baseUrl,
   siteName: 'Animation Panoramas',
-  description: 'Interactive ecosystem panoramas, videos, services and agenda.',
+  description: 'Interactive scenery attributive, videos, services and agenda.',
 );
 
 const primaryColor = Color(0xFF1B5C2A);

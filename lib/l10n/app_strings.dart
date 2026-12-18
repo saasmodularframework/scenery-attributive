@@ -62,7 +62,7 @@ static const supported = [
 
   static const _arb = <String, Map<String, String>>{
     'en': {
-      'appTitle': 'Ecosystem Viewer',
+      'appTitle': 'Scenery Attributive',
       'scene3d': '3D SCENE',
       'scene2d': '2D SCENE',
       'prev': 'Prev',

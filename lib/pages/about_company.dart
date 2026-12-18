@@ -63,7 +63,7 @@ class _AboutPageState extends State<AboutPage> {
       title: context.tr('about'),
       crumbs: [context.tr('about')],
       child: ListView(padding: const EdgeInsets.fromLTRB(16, 8, 16, 100), children: [
-        const AutoSizeText('Interactive ecosystem panoramas and app development services.',
+        const AutoSizeText('Responsive scenery attributive and app development services.',
             maxLines: 3, style: TextStyle(fontSize: 24, fontWeight: FontWeight.w800)),
         const SizedBox(height: 16),
         Wrap(spacing: 12, runSpacing: 12, children: [
@@ -71,7 +71,7 @@ class _AboutPageState extends State<AboutPage> {
           SizedBox(width: 260, child: _stat('Mobile applications shipped', _apps, Icons.phone_android)),
         ]),
         const SizedBox(height: 16),
-        ShareBar(text: 'Ecosystem Viewer', url: '$baseUrl/about'),
+        ShareBar(text: 'Scenery Attributive', url: '$baseUrl/about'),
       ]),
     );
   }
@@ -91,7 +91,7 @@ class ContactPage extends StatelessWidget {
         const ListTile(leading: Icon(Icons.phone), title: Text('+00 000 000 000')),
         const SizedBox(height: 8),
         Wrap(spacing: 12, runSpacing: 8, crossAxisAlignment: WrapCrossAlignment.center, children: [
-          ShareBar(text: 'Ecosystem Viewer', url: baseUrl),
+          ShareBar(text: 'Scenery Attributive', url: baseUrl),
           IconButton.filledTonal(
             tooltip: context.tr('rss'),
             icon: const Iconify(Mdi.rss, size: 22),

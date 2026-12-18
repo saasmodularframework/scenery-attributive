@@ -1,16 +1,9 @@
+import 'package:extended_tooltip/extended_tooltip.dart';
 import 'package:flutter/material.dart';
 import 'package:octo_image/octo_image.dart';
 
 import '../models/ecosystem.dart';
 
-/// One scene sprite shown as a circle avatar.
-///
-/// Built on `OctoImage.fromSet` with an `OctoSet.circleAvatar` look: a coloured
-/// circle with the scene's initial while the sprite loads (or fails to load),
-/// then the image fades in clipped as a circle.
-///
-/// The sprite files are sprite *sheets* (6 x 4 frames), so the image builder
-/// crops the requested [frame] instead of squeezing the whole sheet into the circle.
 class SceneryAvatar extends StatelessWidget {
   final Ecosystem ecosystem;
   final double size;
@@ -38,7 +31,6 @@ class SceneryAvatar extends StatelessWidget {
       rows > 1 ? -1 + 2 * row / (rows - 1) : 0,
     );
 
-    // The circle-avatar set: coloured circle + initial for loading and error.
     final base = OctoSet.circleAvatar(
       backgroundColor: e.background.bottom,
       text: Text(
@@ -47,7 +39,6 @@ class SceneryAvatar extends StatelessWidget {
       ),
     );
 
-    // Same set, but its image builder shows one frame of the sheet inside the circle.
     final set = OctoSet(
       placeholderBuilder: base.placeholderBuilder,
       errorBuilder: base.errorBuilder,
@@ -68,7 +59,7 @@ class SceneryAvatar extends StatelessWidget {
       ),
     );
 
-    return Semantics(
+    final avatar = Semantics(
       label: e.title,
       button: onTap != null,
       child: InkResponse(
@@ -90,6 +81,85 @@ class SceneryAvatar extends StatelessWidget {
           ),
         ),
       ),
+    );
+
+    return ExtendedToolTip(
+      message: _AvatarTooltipCard(
+        ecosystem: e,
+        sprite: _SpriteFrame(ecosystem: e, size: 120, frame: f, alignment: frameAlignment),
+      ),
+      child: avatar,
+    );
+  }
+}
+
+class _SpriteFrame extends StatelessWidget {
+  final Ecosystem ecosystem;
+  final double size;
+  final int frame;
+  final Alignment alignment;
+  const _SpriteFrame({required this.ecosystem, required this.size, required this.frame, required this.alignment});
+
+  @override
+  Widget build(BuildContext context) {
+    final e = ecosystem;
+    return SizedBox.square(
+      dimension: size,
+      child: ClipOval(
+        child: OverflowBox(
+          alignment: alignment,
+          minWidth: size * e.spriteColumns,
+          maxWidth: size * e.spriteColumns,
+          minHeight: size * e.spriteRows,
+          maxHeight: size * e.spriteRows,
+          child: Image.asset(e.spritePath, fit: BoxFit.fill),
+        ),
+      ),
+    );
+  }
+}
+
+class _AvatarTooltipCard extends StatelessWidget {
+  final Ecosystem ecosystem;
+  final Widget sprite;
+  const _AvatarTooltipCard({required this.ecosystem, required this.sprite});
+
+  @override
+  Widget build(BuildContext context) {
+    final e = ecosystem;
+    final top = e.background.top, bottom = e.background.bottom;
+
+    final ring = Color.lerp(bottom, Colors.white, 0.25)!;
+    return Container(
+      width: 180,
+      padding: const EdgeInsets.all(12),
+      decoration: BoxDecoration(
+        gradient: LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [top, bottom]),
+        borderRadius: BorderRadius.circular(18),
+        border: Border.all(color: ring, width: 5),
+        boxShadow: const [BoxShadow(blurRadius: 12, color: Colors.black45, offset: Offset(0, 4))],
+      ),
+      child: Column(mainAxisSize: MainAxisSize.min, children: [
+        DecoratedBox(
+          decoration: BoxDecoration(
+            shape: BoxShape.circle,
+            border: Border.all(color: Color.lerp(top, Colors.white, 0.45)!, width: 6),
+          ),
+          child: sprite,
+        ),
+        const SizedBox(height: 10),
+        Text(
+          e.title,
+          textAlign: TextAlign.center,
+          style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w800, fontSize: 14),
+        ),
+        const SizedBox(height: 2),
+        Text(
+          e.type,
+          textAlign: TextAlign.center,
+          style: const TextStyle(color: Colors.white70, fontSize: 11),
+        ),
+      ]),
     );
   }
 }

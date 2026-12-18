@@ -1,6 +1,6 @@
-# Ecosystem Viewer & OLAP Telemetry Platform (Flutter Web)
+# Scenery Attributive
 
-An advanced, responsive 3D and 2D ecosystem and panorama explorer built with Flutter Web, featuring containerized real-time telemetry pipelines. This application allows users to seamlessly navigate through global biomes, render interactive 3D `.glb` models, run transparent sprite-sheet animations, and monitor real-time AI-augmented ecological metrics via Parallel.ai, Open-Meteo, ClickHouse OLAP, and Grafana MCP.
+An advanced, responsive 3D and 2D ecosystem and panorama explorer built with Flutter Web, featuring containerized real-time telemetry pipelines. This application allows users to seamlessly navigate through global biomes, render interactive 3D `.glb` models, run transparent sprite-sheet animations, and monitor real-time AI-augmented ecological metrics via Parallel.ai, Open-Meteo, Columnar OLAP Query, and Grafana MCP.
 
 ## Key Features
 
