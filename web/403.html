@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>403 · Animation Panoramas</title>
+  <title>403 · Scenery Attributive</title>
   <style>
     :root {
       --seed: #1B5C2A;
@@ -16,7 +16,7 @@
       --primary: #1B5C2A;
       --on-primary: #FFFFFF;
       --scrim: rgba(255, 255, 255, 0.15);
-      --gif-opacity: 0.28;
+      --gif-opacity: 0.8; 
     }
 
     html[data-theme="dark"] {
@@ -29,7 +29,7 @@
       --primary: #57B86C;
       --on-primary: #06210C;
       --scrim: rgba(0, 0, 0, 0.35);
-      --gif-opacity: 0.32;
+      --gif-opacity: 0.8; 
     }
 
     * {
@@ -95,27 +95,71 @@
       gap: 8px;
     }
 
-    .seg-group {
-      display: inline-flex;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      overflow: hidden;
-      background-color: var(--surface-high);
+    .theme-switch {
+      position: relative;
+      width: 76px;
+      height: 30px;
+      padding: 0;
+      border: 0;
+      border-radius: 15px;
+      background-color: #F2B84B;
+      cursor: pointer;
+      transition: background-color 0.25s ease;
     }
 
-    .seg-btn {
-      border: 0;
-      background: transparent;
+    html[data-theme="dark"] .theme-switch {
+      background-color: #283593;
+    }
+
+    .theme-switch .ts-label {
+      position: absolute;
+      top: 50%;
+      right: 8px;
+      transform: translateY(-50%);
+      font-size: 9px;
+      font-weight: 800;
+      color: rgba(0, 0, 0, 0.87);
+      pointer-events: none;
+    }
+
+    html[data-theme="dark"] .theme-switch .ts-label {
+      right: auto;
+      left: 8px;
+      color: #FFFFFF;
+    }
+
+    .theme-switch .ts-thumb {
+      position: absolute;
+      top: 4px;
+      left: 4px;
+      width: 22px;
+      height: 22px;
+      border-radius: 4px;
+      background-color: #FFFFFF;
+      transition: transform 0.25s ease;
+      pointer-events: none;
+    }
+
+    html[data-theme="dark"] .theme-switch .ts-thumb {
+      transform: translateX(46px);
+    }
+
+    .auto-btn {
+      display: none;
+      width: 28px;
+      height: 28px;
+      padding: 0;
+      border: 1px solid var(--border);
+      border-radius: 50%;
+      background-color: var(--surface-high);
       color: var(--on-surface);
-      padding: 6px 10px;
-      font-size: 0.85rem;
+      font-size: 0.8rem;
+      font-weight: 700;
       cursor: pointer;
     }
 
-    .seg-btn.active {
-      background-color: var(--primary);
-      color: var(--on-primary);
-      font-weight: 600;
+    .auto-btn.visible {
+      display: inline-block;
     }
 
     select {
@@ -193,13 +237,13 @@
   <div class="bg-scrim" aria-hidden="true"></div>
 
   <header>
-    <a class="brand" href="/" id="brandTitle">Animation Panoramas</a>
+    <a class="brand" href="/" id="brandTitle">Scenery Attributive</a>
     <div class="controls">
-      <div class="seg-group" role="group" aria-label="Theme mode">
-        <button type="button" class="seg-btn" data-mode="auto" id="btnAuto">Auto</button>
-        <button type="button" class="seg-btn" data-mode="day" id="btnDay">Day</button>
-        <button type="button" class="seg-btn" data-mode="night" id="btnNight">Night</button>
-      </div>
+      <button type="button" class="auto-btn" id="btnAuto" title="auto theme" aria-label="Auto theme">A</button>
+      <button type="button" class="theme-switch" id="themeSwitch" role="switch" aria-checked="false" aria-label="Theme switcher" title="Theme switcher">
+        <span class="ts-label" id="tsLabel">DAY</span>
+        <span class="ts-thumb"></span>
+      </button>
       <select id="langSelect" aria-label="Language">
         <option value="en">English</option>
         <option value="es">Español</option>
@@ -214,13 +258,11 @@
   <main>
     <div class="card">
       <div class="code">403</div>
-      <h1 id="pageTitle">Access forbidden</h1>
-      <p id="pageDesc">You do not have permission to access this resource.</p>
+      <h1 id="pageTitle">Page not found</h1>
+      <p id="pageDesc">The page you requested does not exist or has moved.</p>
       <a class="home-link" href="/" id="homeBtn">Go Home</a>
     </div>
   </main>
-
-  <footer id="footerText">© 2026 Animation Panoramas</footer>
 
   <script>
     (function () {
@@ -233,69 +275,69 @@
 
       const translations = {
         en: {
-          brand: "Animation Panoramas",
+          brand: "Scenery Attributive",
           title: "Access forbidden",
           desc: "You do not have permission to access this resource.",
           home: "Go Home",
           auto: "Auto",
           day: "Day",
           night: "Night",
-          footer: "© 2026 Animation Panoramas",
+          footer: "© 2026 Scenery Attributive",
           dir: "ltr"
         },
         es: {
-          brand: "Animation Panoramas",
+          brand: "Scenery Attributive",
           title: "Acceso prohibido",
           desc: "No tienes permiso para acceder a este recurso.",
           home: "Ir al inicio",
           auto: "Auto",
           day: "Día",
           night: "Noche",
-          footer: "© 2026 Animation Panoramas",
+          footer: "© 2026 Scenery Attributive",
           dir: "ltr"
         },
         fr: {
-          brand: "Animation Panoramas",
+          brand: "Scenery Attributive",
           title: "Accès interdit",
           desc: "Vous n'avez pas l'autorisation d'accéder à cette ressource.",
           home: "Accueil",
           auto: "Auto",
           day: "Jour",
           night: "Nuit",
-          footer: "© 2026 Animation Panoramas",
+          footer: "© 2026 Scenery Attributive",
           dir: "ltr"
         },
         de: {
-          brand: "Animation Panoramas",
+          brand: "Scenery Attributive",
           title: "Zugriff verweigert",
           desc: "Sie haben keine Berechtigung, auf diese Ressource zuzugreifen.",
           home: "Startseite",
           auto: "Auto",
           day: "Tag",
           night: "Nacht",
-          footer: "© 2026 Animation Panoramas",
+          footer: "© 2026 Scenery Attributive",
           dir: "ltr"
         },
         ar: {
-          brand: "Animation Panoramas",
+          brand: "Scenery Attributive",
           title: "الوصول محظور",
           desc: "ليس لديك إذن للوصول إلى هذا المورد.",
           home: "الصفحة الرئيسية",
           auto: "تلقائي",
           day: "نهار",
           night: "ليل",
-          footer: "© 2026 Animation Panoramas",
+          footer: "© 2026 Scenery Attributive",
           dir: "rtl"
         },
         hi: {
-          brand: "Animation Panoramas",
+          brand: "Scenery Attributive",
           title: "पहुंच प्रतिबंधित है",
           desc: "आपके पास इस संसाधन तक पहुंचने की अनुमति नहीं है।",
           home: "होम पर जाएं",
           auto: "ऑटो",
           day: "दिन",
           night: "रात",
-          footer: "© 2026 Animation Panoramas",
+          footer: "© 2026 Scenery Attributive",
           dir: "ltr"
         }
       };
@@ -326,9 +368,18 @@
           }
         }
 
-        document.querySelectorAll(".seg-btn").forEach((btn) => {
-          btn.classList.toggle("active", btn.dataset.mode === mode);
-        });
+        const sw = document.getElementById("themeSwitch");
+        sw.setAttribute("aria-checked", String(!isDay));
+        document.getElementById("btnAuto").classList.toggle("visible", mode !== "auto");
+        updateSwitchLabel();
+      }
+
+      function updateSwitchLabel() {
+        const dark = document.documentElement.getAttribute("data-theme") === "dark";
+        const lang = document.documentElement.lang || "en";
+        const t = translations[lang] || translations.en;
+        const night = lang === "en" ? "EVENING" : t.night.toUpperCase();
+        document.getElementById("tsLabel").textContent = dark ? night : t.day.toUpperCase();
       }
 
       function applyLanguage(lang) {
@@ -343,10 +394,10 @@
         document.getElementById("pageTitle").textContent = t.title;
         document.getElementById("pageDesc").textContent = t.desc;
         document.getElementById("homeBtn").textContent = t.home;
-        document.getElementById("btnAuto").textContent = t.auto;
-        document.getElementById("btnDay").textContent = t.day;
-        document.getElementById("btnNight").textContent = t.night;
-        document.getElementById("footerText").textContent = t.footer;
+        document.getElementById("btnAuto").title = t.auto;
+        const footer = document.getElementById("footerText");
+        if (footer) footer.textContent = t.footer;
+        updateSwitchLabel();
         document.getElementById("langSelect").value = entry;
       }
 
@@ -368,9 +419,11 @@
         }, Math.max(0, msUntilNextMinute));
       }
 
-      document.querySelectorAll(".seg-btn").forEach((btn) => {
-        btn.addEventListener("click", () => applyThemeMode(btn.dataset.mode));
+      document.getElementById("themeSwitch").addEventListener("click", () => {
+        const dark = document.documentElement.getAttribute("data-theme") === "dark";
+        applyThemeMode(dark ? "day" : "night");
       });
+      document.getElementById("btnAuto").addEventListener("click", () => applyThemeMode("auto"));
 
       document.getElementById("langSelect").addEventListener("change", (e) => {
         applyLanguage(e.target.value);

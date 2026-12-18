@@ -1,5 +1,5 @@
 name: ecosystem_viewer
-description: Ecosystem panoramas viewer (multi-page).
+description: scenery attributive viewer (multi-page).
 publish_to: 'none'
 version: 1.1.0+2
 
@@ -73,6 +73,8 @@ dependencies:
   custom_rounded_rectangle_border: ^0.3.0
   custom_refresh_indicator: ^4.1.0
   flutter_rating_bar: ^5.0.0
+  flutter_pannable_rating_bar: ^2.7.2+1
+  extended_tooltip: ^0.0.6
   directory_tree: ^2.0.0
   shelf: ^1.4.1
   shelf_virtual_directory: ^3.0.1

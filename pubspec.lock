@@ -401,6 +401,14 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "5.0.1"
+  extended_tooltip:
+    dependency: "direct main"
+    description:
+      name: extended_tooltip
+      sha256: "75a90fbf8f5128ec124a9fbec6588b32d116de7ea63d842c711687e886c23460"
+      url: "https://pub.dev"
+    source: hosted
+    version: "0.0.6"
   ffi:
     dependency: transitive
     description:
@@ -643,6 +651,14 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "0.1.0"
+  flutter_pannable_rating_bar:
+    dependency: "direct main"
+    description:
+      name: flutter_pannable_rating_bar
+      sha256: a6ba1f474ccb23e1b0b7d0a0ec28bb31c088bad808fd207b536b3cb46cbcaf7a
+      url: "https://pub.dev"
+    source: hosted
+    version: "2.7.2+1"
   flutter_rating_bar:
     dependency: "direct main"
     description:
