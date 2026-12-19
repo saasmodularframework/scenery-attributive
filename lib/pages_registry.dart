@@ -12,6 +12,8 @@ import 'pages/notes.dart';
 import 'pages/survey.dart';
 import 'pages/scenes.dart';
 import 'pages/scenery.dart';
+import 'pages/landscape.dart';
+import 'pages/gallery.dart';
 import 'pages/earth_science.dart';
 import 'pages/precipitation.dart';
 import 'pages/temperature.dart';
@@ -41,6 +43,8 @@ final List<PageInfo> appPages = [
   PageInfo('metrics', 'Metrics', 'Open-Meteo, Grafana MCP and telemetry widgets.', () => const HomePage()),
   PageInfo('scenes', 'Scenes', 'Responsive grid of all seven scenes.', () => const ScenesPage()),
   PageInfo('scenery', 'Scenery', 'Sprites of all seven scenes as circle avatars (octo_image).', () => const SceneryPage()),
+  PageInfo('landscape', 'Landscape', 'Every sprite frame on a grid with kaleidoscope animation and full-page zoom.', () => const LandscapePage()),
+  PageInfo('gallery', 'Gallery', '30 sprite images with 30 CoreImage filters chosen by icon.', () => const GalleryPage()),
   PageInfo('pictures', 'Pictures', 'Vertical carousel of sprite sheets with zoom.', () => const PicturesPage()),
   PageInfo('videos', 'Videos', 'Seven scene videos, autoplay and muted.', () => const VideosPage()),
   PageInfo('videos-vimeo', 'Videos Vimeo', 'Seven Vimeo players.', () => const VimeoPage()),

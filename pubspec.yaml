@@ -78,6 +78,10 @@ dependencies:
   directory_tree: ^2.0.0
   shelf: ^1.4.1
   shelf_virtual_directory: ^3.0.1
+  flutter_animation_plus: ^0.0.7
+  kaleidoscope: ^1.0.0
+  flutter_vector_icons: ^2.0.0
+  flutter_core_image_filters: ^0.0.26
 
 dependency_overrides:
   intl: ^0.20.3

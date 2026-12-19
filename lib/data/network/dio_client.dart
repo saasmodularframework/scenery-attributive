@@ -1,5 +1,7 @@
 import 'package:dio/dio.dart';
 
+import '../../services/kaleidoscope_service.dart';
+
 class DioClient {
   late final Dio _dio;
 
@@ -19,6 +21,7 @@ class DioClient {
           error: true,
         ),
       );
+    KaleidoscopeService.trackDio(_dio);
   }
 
   Dio get instance => _dio;

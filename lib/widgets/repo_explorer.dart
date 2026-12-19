@@ -6,15 +6,14 @@ import '../pages_registry.dart';
 
 const _root = '/ecosystem_viewer';
 
-/// Where each page lives in the repository. A file that holds several pages
-/// (media.dart, services_agenda.dart, ...) is listed as `file.dart/ClassName`,
-/// like the outline of a file in an IDE explorer.
 const Map<String, String> pageSources = {
   'home': 'lib/screens/home_screen.dart',
   'main': 'lib/main.dart',
   'metrics': 'lib/pages/home.dart',
   'scenes': 'lib/pages/scenes.dart',
   'scenery': 'lib/pages/scenery.dart',
+  'landscape': 'lib/pages/landscape.dart',
+  'gallery': 'lib/pages/gallery.dart',
   'pictures': 'lib/pages/media.dart/PicturesPage',
   'videos': 'lib/pages/media.dart/VideosPage',
   'videos-vimeo': 'lib/pages/media.dart/VimeoPage',
@@ -47,15 +46,11 @@ final dt.DirectoryTree _tree = dt.DirectoryTree.fromPaths(
   ),
 );
 
-/// Expansion kept between pages, so the explorer looks the same on every page.
 dt.ExpansionState? _savedExpansion;
 
-/// The application's repository structure, drawn with `directory_tree`.
-/// Tapping a page file opens that page; tapping a folder expands or collapses it.
 class RepoExplorer extends StatefulWidget {
   final String currentSlug;
 
-  /// True inside a Drawer: the drawer is closed before navigating.
   final bool closeOnSelect;
 
   const RepoExplorer({super.key, required this.currentSlug, this.closeOnSelect = false});
