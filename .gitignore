@@ -22,3 +22,5 @@ build/
 app.dill
 .flutter-plugins
 .flutter-plugins-dependencies
+dist/
+build/
