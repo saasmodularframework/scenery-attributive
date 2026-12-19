@@ -15,6 +15,8 @@ class HomeScreen extends StatelessWidget {
     'metrics': Icons.query_stats,
     'scenes': Icons.grid_view,
     'scenery': Icons.account_circle,
+    'landscape': Icons.landscape_outlined,
+    'gallery': Icons.auto_awesome_mosaic,
     'pictures': Icons.photo_library,
     'videos': Icons.videocam,
     'videos-vimeo': Icons.smart_display,

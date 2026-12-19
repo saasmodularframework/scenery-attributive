@@ -417,6 +417,14 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "2.2.0"
+  ffi_leak_tracker:
+    dependency: transitive
+    description:
+      name: ffi_leak_tracker
+      sha256: "4093d4ef9ca06ffe2786e73bfb25e22aa92112b9bb4ec941f11e3e6b61489a97"
+      url: "https://pub.dev"
+    source: hosted
+    version: "0.1.2"
   file:
     dependency: transitive
     description:
@@ -470,6 +478,14 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "4.5.2"
+  flutter_animation_plus:
+    dependency: "direct main"
+    description:
+      name: flutter_animation_plus
+      sha256: "3150c2b3f116270d3794f979c269689bcefc1c4d6a4bd13245c68d751f385e0b"
+      url: "https://pub.dev"
+    source: hosted
+    version: "0.0.7"
   flutter_breadcrumb:
     dependency: "direct main"
     description:
@@ -486,6 +502,14 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "4.0.1"
+  flutter_core_image_filters:
+    dependency: "direct main"
+    description:
+      name: flutter_core_image_filters
+      sha256: "2a10cd07d871b9f19d3ed368f0b96e64db7f79b4cda90d8bee9b9cf3c8547537"
+      url: "https://pub.dev"
+    source: hosted
+    version: "0.0.26"
   flutter_dropdown_alert:
     dependency: "direct main"
     description:
@@ -675,6 +699,54 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "1.2.6"
+  flutter_secure_storage:
+    dependency: transitive
+    description:
+      name: flutter_secure_storage
+      sha256: d4e1fb6b2cb524868929e78dc0282fa000554b22060fb53789dc481c9fc95bb8
+      url: "https://pub.dev"
+    source: hosted
+    version: "11.2.0"
+  flutter_secure_storage_darwin:
+    dependency: transitive
+    description:
+      name: flutter_secure_storage_darwin
+      sha256: a031ceac9b070e62ef183cd7f7d1a8798ebde402d5049f0fe6eb3a51bd797a21
+      url: "https://pub.dev"
+    source: hosted
+    version: "0.4.3"
+  flutter_secure_storage_linux:
+    dependency: transitive
+    description:
+      name: flutter_secure_storage_linux
+      sha256: caa75bd78f017422912e3a904933113b2428eb79f981ac37acd2dd2a700458ea
+      url: "https://pub.dev"
+    source: hosted
+    version: "3.0.3"
+  flutter_secure_storage_platform_interface:
+    dependency: transitive
+    description:
+      name: flutter_secure_storage_platform_interface
+      sha256: "64951127f001f546891c86f414972bf49ef2c4c8a4c92c65f5790cc0c9100045"
+      url: "https://pub.dev"
+    source: hosted
+    version: "2.1.1"
+  flutter_secure_storage_web:
+    dependency: transitive
+    description:
+      name: flutter_secure_storage_web
+      sha256: "073a62b3aeb866ab4ce795f960413948e51e5a42a9b0c8333b6daf5bb3208a1c"
+      url: "https://pub.dev"
+    source: hosted
+    version: "2.1.1"
+  flutter_secure_storage_windows:
+    dependency: transitive
+    description:
+      name: flutter_secure_storage_windows
+      sha256: "471951813a97006d899db4948acc654a4f28c440083ea08178935ce20b173ec1"
+      url: "https://pub.dev"
+    source: hosted
+    version: "4.2.2"
   flutter_shaders:
     dependency: transitive
     description:
@@ -712,6 +784,14 @@ packages:
     description:
       name: flutter_time_picker_spinner
       sha256: "95600709910ad0cd5fcaec6c371dbe2e81a78989a9ee8c08a356433e2ccff041"
+      url: "https://pub.dev"
+    source: hosted
+    version: "2.0.0"
+  flutter_vector_icons:
+    dependency: "direct main"
+    description:
+      name: flutter_vector_icons
+      sha256: "20a77e282f8cb438c8edcee4eec85d8497d5f4cbeb07d116e9d2d01c9edfc5e2"
       url: "https://pub.dev"
     source: hosted
     version: "2.0.0"
@@ -920,6 +1000,14 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "6.11.2"
+  kaleidoscope:
+    dependency: "direct main"
+    description:
+      name: kaleidoscope
+      sha256: "1198576ff0e6c869cf441eca0d2ca2a559ed65c2cdf2a2cfeef33233cfc25d99"
+      url: "https://pub.dev"
+    source: hosted
+    version: "1.0.0"
   linked_scroll_controller:
     dependency: transitive
     description:
@@ -1509,6 +1597,14 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "2.4.4"
+  sqflite_sqlcipher:
+    dependency: transitive
+    description:
+      name: sqflite_sqlcipher
+      sha256: "50d05fe0495ed96a85503d9850a49c0936502f44fdba96f403c97e4c9c7043e7"
+      url: "https://pub.dev"
+    source: hosted
+    version: "3.4.1"
   sqlite3:
     dependency: transitive
     description:
@@ -1901,6 +1997,14 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "0.7.3"
+  win32:
+    dependency: transitive
+    description:
+      name: win32
+      sha256: a0b93865d5644f11cf6a8c3f6db909f1ec168958b5805f6cc684adea957cd63d
+      url: "https://pub.dev"
+    source: hosted
+    version: "6.4.0"
   xdg_directories:
     dependency: transitive
     description:

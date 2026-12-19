@@ -44,7 +44,6 @@ static const supported = [
   static AppStrings of(BuildContext c) =>
       Localizations.of<AppStrings>(c, AppStrings) ?? AppStrings(const Locale('en'));
 
-  // Lookup order: .arb-style map, UI keys (_v), snackbar texts (_extra), English fallbacks, then the key itself.
   String _lookup(String k) =>
       _arb[locale.languageCode]?[k] ??
       _v[locale.languageCode]?[k] ??
@@ -309,17 +308,16 @@ static const supported = [
       'Close': 'बंद करें', 'Notifications': 'सूचनाएँ'},
   };
 
-  /// Extra UI keys (pages, buttons) that are not in the .arb files.
   static const _v = <String, Map<String, String>>{
     'en': {
       'home': 'Home', 'main': 'Main', 'scenes': 'Scenes', 'pictures': 'Pictures', 'videos': 'Videos',
+      'landscape': 'Landscape', 'gallery': 'Gallery',
       'vimeo': 'Videos (Vimeo)', 'contact': 'Contact', 'about': 'About', 'services': 'App dev services',
       'agenda': 'Coding agenda', 'notes': 'Notes', 'chart': 'Charts', 'pdf': 'PDF library', 'admin': 'Admin',
       'more': 'More', 'prev': 'Prev', 'next': 'Next', 'scene3d': '3D SCENE', 'scene2d': '2D SCENE',
       'dark': 'Dark mode', 'buildChart': 'Build chart', 'service': 'Service type', 'notesHint': 'Write notes…',
       'save': 'Save', 'login': 'Login', 'name': 'Name', 'password': 'Password', 'delete': 'Delete',
       'add': 'Add', 'title': 'Title', 'body': 'Text', 'rss': 'RSS feeds', 'menu': 'Menu',
-      // TableCard titles (precipitation, temperature, vegetation, drought)
       'tcPrecipAnomalyYear': 'Reference: Anomaly by year',
       'tcPrecipAnomalyYearChart': 'Chart: Anomaly by year (fl_chart)',
       'tcPrecipOceanLand': 'Reference: Ocean, land and global change',
@@ -346,7 +344,6 @@ static const supported = [
     'es': {'home': 'Inicio', 'scenes': 'Escenas', 'pictures': 'Imágenes', 'videos': 'Vídeos', 'contact': 'Contacto',
       'about': 'Acerca de', 'notes': 'Notas', 'more': 'Más', 'prev': 'Anterior', 'next': 'Siguiente',
       'scene3d': 'ESCENA 3D', 'scene2d': 'ESCENA 2D', 'dark': 'Modo oscuro', 'buildChart': 'Crear gráfico', 'service': 'Tipo de servicio',
-      // TableCard titles (precipitation, temperature, vegetation, drought)
       'tcPrecipAnomalyYear': 'Referencia: Anomalía por año',
       'tcPrecipAnomalyYearChart': 'Gráfico: Anomalía por año (fl_chart)',
       'tcPrecipOceanLand': 'Referencia: Cambio oceánico, terrestre y global',
@@ -373,7 +370,6 @@ static const supported = [
     'de': {'home': 'Start', 'scenes': 'Szenen', 'pictures': 'Bilder', 'videos': 'Videos', 'contact': 'Kontakt',
       'about': 'Über uns', 'notes': 'Notizen', 'more': 'Mehr', 'prev': 'Zurück', 'next': 'Weiter',
       'scene3d': '3D-SZENE', 'scene2d': '2D-SZENE', 'dark': 'Dunkelmodus', 'buildChart': 'Diagramm erstellen', 'service': 'Diensttyp',
-      // TableCard titles (precipitation, temperature, vegetation, drought)
       'tcPrecipAnomalyYear': 'Referenz: Anomalie pro Jahr',
       'tcPrecipAnomalyYearChart': 'Diagramm: Anomalie pro Jahr (fl_chart)',
       'tcPrecipOceanLand': 'Referenz: Ozean-, Land- und globale Veränderung',
@@ -400,7 +396,6 @@ static const supported = [
     'fr': {'home': 'Accueil', 'scenes': 'Scènes', 'pictures': 'Images', 'videos': 'Vidéos', 'contact': 'Contact',
       'about': 'À propos', 'notes': 'Notes', 'more': 'Plus', 'prev': 'Préc', 'next': 'Suiv',
       'scene3d': 'SCÈNE 3D', 'scene2d': 'SCÈNE 2D', 'dark': 'Mode sombre', 'buildChart': 'Créer le graphique', 'service': 'Type de service',
-      // TableCard titles (precipitation, temperature, vegetation, drought)
       'tcPrecipAnomalyYear': 'Référence : Anomalie par année',
       'tcPrecipAnomalyYearChart': 'Graphique : Anomalie par année (fl_chart)',
       'tcPrecipOceanLand': 'Référence : Variation océanique, terrestre et mondiale',
@@ -427,7 +422,6 @@ static const supported = [
     'ar': {'home': 'الرئيسية', 'scenes': 'المشاهد', 'pictures': 'الصور', 'videos': 'الفيديو', 'contact': 'اتصل بنا',
       'about': 'حول', 'notes': 'ملاحظات', 'more': 'المزيد', 'prev': 'السابق', 'next': 'التالي',
       'scene3d': 'مشهد ثلاثي الأبعاد', 'scene2d': 'مشهد ثنائي الأبعاد', 'dark': 'الوضع الداكن', 'buildChart': 'إنشاء مخطط', 'service': 'نوع الخدمة',
-      // TableCard titles (precipitation, temperature, vegetation, drought)
       'tcPrecipAnomalyYear': 'مرجع: الشذوذ حسب السنة',
       'tcPrecipAnomalyYearChart': 'مخطط: الشذوذ حسب السنة (fl_chart)',
       'tcPrecipOceanLand': 'مرجع: التغير في المحيط واليابسة والعالم',
@@ -453,8 +447,7 @@ static const supported = [
     },
     'hi': {'home': 'होम', 'scenes': 'दृश्य', 'pictures': 'चित्र', 'videos': 'वीडियो', 'contact': 'संपर्क',
       'about': 'हमारे बारे में', 'notes': 'नोट्स', 'more': 'और', 'prev': 'पिछला', 'next': 'अगला',
-      'scene3d': '3डी दृश्य', 'scene2d': '2डी दृश्य', 'dark': 'डार्क मोड', 'buildChart': 'चार्ट बनाएं', 'service': 'सेवा प्रकार',
-      // TableCard titles (precipitation, temperature, vegetation, drought)
+      'scene3d': '3डी दृश्य', 'scene2d': '2डी दृश्य', 'dark': 'डार्क मोड', 'buildChart': 'चार्ट बनाएं', 'service': 'सेवा प्रकार', 
       'tcPrecipAnomalyYear': 'संदर्भ: वर्ष के अनुसार विसंगति',
       'tcPrecipAnomalyYearChart': 'चार्ट: वर्ष के अनुसार विसंगति (fl_chart)',
       'tcPrecipOceanLand': 'संदर्भ: महासागर, भूमि और वैश्विक परिवर्तन',

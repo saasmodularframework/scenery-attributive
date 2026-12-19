@@ -20,6 +20,7 @@ import 'data/ecosystems.dart';
 import 'l10n/app_strings.dart';
 import 'pages/scenes.dart';
 import 'pages_registry.dart';
+import 'services/kaleidoscope_service.dart';
 import 'services/olap_service.dart';
 import 'theme/app_theme.dart';
 import 'theme/day_evening_auto.dart';
@@ -235,6 +236,7 @@ Future<void> main() async {
   timeago.setLocaleMessages('de', timeago.DeMessages());
   timeago.setLocaleMessages('ar', timeago.ArMessages());
   timeago.setLocaleMessages('hi', timeago.HiMessages());
+  await KaleidoscopeService.init();
   AppState.startAutoTheme();
   runApp(const EcosystemApp());
   smartSnackDebugDemo();
@@ -247,6 +249,8 @@ class EcosystemApp extends StatelessWidget {
   static final GlobalKey<NavigatorState> _navKey =
       GlobalKey<NavigatorState>(debugLabel: 'ecosystem_navigator');
   static final SmartSnackObserver _snackObserver = SmartSnackObserver();
+  // Lazy: first read happens in build(), after KaleidoscopeService.init() in main().
+  static final NavigatorObserver _kaleidoscopeObserver = KaleidoscopeService.observer();
 
   bool _resolveIsDay(BuildContext context, ThemeMode mode) {
     return switch (mode) {
@@ -309,7 +313,7 @@ class EcosystemApp extends StatelessWidget {
                   ],
                 );
               },
-              navigatorObservers: [_snackObserver],
+              navigatorObservers: [_snackObserver, _kaleidoscopeObserver],
               themeMode: mode,
               theme: buildDayTheme(),
               darkTheme: buildNightTheme(),
