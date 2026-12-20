@@ -1,8 +1,20 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-git clone https://github.com/flutter/flutter.git -b stable _flutter
-export PATH="$PATH:_flutter/bin"
+FLUTTER_DIR="${PWD}/_flutter"
+
+if [ ! -d "${FLUTTER_DIR}/.git" ]; then
+  rm -rf "${FLUTTER_DIR}"
+  git clone --depth 1 -b stable https://github.com/flutter/flutter.git "${FLUTTER_DIR}"
+else
+  git -C "${FLUTTER_DIR}" fetch --depth 1 origin stable
+  git -C "${FLUTTER_DIR}" reset --hard FETCH_HEAD
+fi
+
+export PATH="${FLUTTER_DIR}/bin:${PATH}"
+
+flutter config --no-analytics --enable-web
+flutter precache --web
 flutter pub get
 flutter build web --release \
   --dart-define=PARALLEL_API_KEY="${PARALLEL_API_KEY:-}" \

@@ -1,4 +1,6 @@
 {
+  "buildCommand": "bash build_web.sh",
+  "outputDirectory": "build/web",
   "rewrites": [
     {
       "source": "/(.*)",
