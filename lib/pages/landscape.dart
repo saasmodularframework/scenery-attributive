@@ -7,9 +7,13 @@ import 'package:flutter_animation_plus/flutter_animation_plus.dart';
 import 'package:flutter_vector_icons/flutter_vector_icons.dart';
 
 import '../data/ecosystems.dart';
+import '../data/gallery_filters.dart';
 import '../l10n/app_strings.dart';
 import '../models/ecosystem.dart';
+import '../services/core_image_engine.dart';
 import '../services/kaleidoscope_service.dart';
+import '../widgets/filter_grid.dart';
+import '../widgets/gallery_fallback_fx.dart';
 import '../widgets/page_shell.dart';
 
 IconData landscapeIcon(String slug) {
@@ -33,30 +37,84 @@ IconData landscapeIcon(String slug) {
   }
 }
 
-List<Color> landscapePalette(String slug) {
-  switch (slug) {
-    case 'flora':
-      return const [Color(0xFFFF6F61), Color(0xFFFFC857), Color(0xFF8AC926), Color(0xFF1982C4)];
-    case 'subsurface-conveyance':
-      return const [Color(0xFF00B4D8), Color(0xFF0077B6), Color(0xFF7209B7), Color(0xFF4CC9F0)];
-    case 'cloud-flora':
-      return const [Color(0xFFB8C0FF), Color(0xFFE7C6FF), Color(0xFFBBD0FF), Color(0xFFFFD6FF)];
-    case 'seagrass-meadow':
-      return const [Color(0xFF06D6A0), Color(0xFF118AB2), Color(0xFFEFEA5A), Color(0xFF073B4C)];
-    case 'tropical-savanna':
-      return const [Color(0xFFF77F00), Color(0xFFFCBF49), Color(0xFFD62828), Color(0xFF6A994E)];
-    case 'desert-fauna':
-      return const [Color(0xFFE76F51), Color(0xFFF4A261), Color(0xFFE9C46A), Color(0xFF9C4A1A)];
-    case 'canopy-epiphytic':
-      return const [Color(0xFF2D6A4F), Color(0xFFB7E4C7), Color(0xFFFF70A6), Color(0xFF40916C)];
-    default:
-      return const [Color(0xFF6D597A), Color(0xFFB56576), Color(0xFFE56B6F), Color(0xFFEAAC8B)];
-  }
+class _SpriteHue {
+  final double hue, contrastHue;
+  const _SpriteHue(this.hue, this.contrastHue);
 }
+
+const Map<String, _SpriteHue> _spriteHues = {
+  'flora': _SpriteHue(345, 95),
+  'subsurface-conveyance': _SpriteHue(205, 25), 
+  'cloud-flora': _SpriteHue(265, 48), 
+  'seagrass-meadow': _SpriteHue(165, 10), 
+  'tropical-savanna': _SpriteHue(38, 210),
+  'desert-fauna': _SpriteHue(18, 180),
+  'canopy-epiphytic': _SpriteHue(125, 340), 
+};
+const _SpriteHue _defaultHue = _SpriteHue(290, 95);
+
+_SpriteHue _hueOf(String slug) => _spriteHues[slug] ?? _defaultHue;
+
+Color _soft(double hue, double light, {double saturation = 0.30}) =>
+    HSLColor.fromAHSL(1, hue, saturation, light).toColor();
+
+List<Color> _shades(String slug) {
+  final h = _hueOf(slug).hue;
+  return [for (final l in const [0.30, 0.40, 0.50, 0.60]) _soft(h, l)];
+}
+
+Color landscapeContrast(String slug) => _soft(_hueOf(slug).contrastHue, 0.58, saturation: 0.34);
+
+List<Color> landscapePalette(String slug) => _shades(slug);
 
 Gradient landscapeGradient(String slug) {
   final c = landscapePalette(slug);
   return SweepGradient(colors: [...c, c.first]);
+}
+
+class SpriteStripes extends StatelessWidget {
+  final String slug;
+  const SpriteStripes(this.slug, {super.key});
+
+  @override
+  Widget build(BuildContext context) => SizedBox.expand(
+        child: CustomPaint(painter: _StripesPainter(slug, landscapePalette(slug), landscapeContrast(slug))),
+      );
+}
+
+class _StripesPainter extends CustomPainter {
+  final String slug;
+  final List<Color> shades;
+  final Color contrast;
+  const _StripesPainter(this.slug, this.shades, this.contrast);
+
+  static const int _period = 10;
+  static const List<int> _ramp = [0, 1, 2, 3, 2, 1, 0, 1, 2];
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    if (size.isEmpty || shades.isEmpty) return;
+    final stripe = size.longestSide / 12;
+    final reach = size.longestSide * 1.5;
+    canvas.save();
+    canvas.clipRect(Offset.zero & size);
+    canvas.translate(size.width / 2, size.height / 2);
+    canvas.rotate(-0.785398); // 45 degrees
+    final n = (reach / stripe).ceil();
+    for (var k = -n; k <= n; k++) {
+      final i = ((k % _period) + _period) % _period;
+      final color = i == 0 ? contrast : shades[_ramp[i - 1] % shades.length];
+      canvas.drawRect(
+        Rect.fromLTWH(k * stripe, -reach, stripe + 0.5, reach * 2),
+        Paint()..color = color,
+      );
+    }
+    canvas.restore();
+  }
+
+  @override
+  bool shouldRepaint(covariant _StripesPainter old) =>
+      old.slug != slug || old.contrast != contrast || old.shades != shades;
 }
 
 class LandscapePage extends StatefulWidget {
@@ -225,7 +283,7 @@ class _FrameTile extends StatelessWidget {
               repeat: false,
               child: SizedBox.expand(
                 child: Stack(fit: StackFit.expand, children: [
-                  DecoratedBox(decoration: BoxDecoration(gradient: landscapeGradient(e.slug))),
+                  SpriteStripes(e.slug),
                   CustomPaint(painter: SpriteFramePainter(sheet: sheet, ecosystem: e, frame: frame)),
                 ]),
               ),
@@ -276,7 +334,10 @@ Future<void> showSpriteViewer(
   required Ecosystem ecosystem,
   required ui.Image sheet,
   required int frame,
-  Widget Function(Widget child)? decorate,
+
+  ui.Image? originalSheet,
+
+  GalleryFilter? filter,
 }) {
   return Navigator.of(context, rootNavigator: true).push<void>(
     PageRouteBuilder<void>(
@@ -284,7 +345,7 @@ Future<void> showSpriteViewer(
       fullscreenDialog: true,
       transitionDuration: const Duration(milliseconds: 250),
       reverseTransitionDuration: const Duration(milliseconds: 180),
-      pageBuilder: (_, __, ___) => _FullPageViewer(ecosystem: ecosystem, sheet: sheet, frame: frame, decorate: decorate),
+      pageBuilder: (_, __, ___) => _FullPageViewer(ecosystem: ecosystem, sheet: sheet, originalSheet: originalSheet, frame: frame, filter: filter),
       transitionsBuilder: (_, a, __, child) => FadeTransition(opacity: a, child: child),
     ),
   );
@@ -293,9 +354,10 @@ Future<void> showSpriteViewer(
 class _FullPageViewer extends StatefulWidget {
   final Ecosystem ecosystem;
   final ui.Image sheet;
+  final ui.Image? originalSheet;
   final int frame;
-  final Widget Function(Widget child)? decorate;
-  const _FullPageViewer({required this.ecosystem, required this.sheet, required this.frame, this.decorate});
+  final GalleryFilter? filter;
+  const _FullPageViewer({required this.ecosystem, required this.sheet, required this.frame, this.originalSheet, this.filter});
 
   @override
   State<_FullPageViewer> createState() => _FullPageViewerState();
@@ -304,13 +366,44 @@ class _FullPageViewer extends StatefulWidget {
 class _FullPageViewerState extends State<_FullPageViewer> {
   static const double _minScale = 1, _maxScale = 8;
   final _tc = TransformationController();
+  final _panelScroll = ScrollController();
   late int _frame = widget.frame;
+  late ui.Image _sheet = widget.sheet;
+  late final ui.Image _original = widget.originalSheet ?? widget.sheet;
+  late GalleryFilter _filter = widget.filter ?? originalFilter;
+  bool _panelOpen = true;
+  bool _busy = false;
+  int _token = 0;
   Offset _lastTap = Offset.zero;
 
   @override
   void dispose() {
     _tc.dispose();
+    _panelScroll.dispose();
     super.dispose();
+  }
+
+  Future<void> _selectFilter(GalleryFilter f) async {
+    final token = ++_token;
+    setState(() {
+      _filter = f;
+      _busy = false;
+    });
+    if (f.id == originalFilter.id || !coreImageSupported) {
+      setState(() => _sheet = _original);
+      return;
+    }
+    setState(() => _busy = true);
+    try {
+      final img = await applyCoreImage(f.id, widget.ecosystem.spritePath);
+      if (!mounted || token != _token) return;
+      setState(() => _sheet = img ?? _original);
+    } catch (err) {
+      debugPrint('Viewer: CoreImage ${f.id} failed: $err');
+      if (mounted && token == _token) setState(() => _sheet = _original);
+    } finally {
+      if (mounted && token == _token) setState(() => _busy = false);
+    }
   }
 
   double get _scale => _tc.value.getMaxScaleOnAxis();
@@ -341,7 +434,8 @@ class _FullPageViewerState extends State<_FullPageViewer> {
     });
   }
 
-  Widget _decorated(Widget c) => widget.decorate == null ? c : widget.decorate!(c);
+  Widget _decorated(Widget c) =>
+      (!coreImageSupported && _filter.id != originalFilter.id) ? galleryFallbackFx(_filter.id, c) : c;
 
   void _step(int d) {
     final n = widget.ecosystem.spriteTotalFrames;
@@ -370,11 +464,7 @@ class _FullPageViewerState extends State<_FullPageViewer> {
           body: LayoutBuilder(builder: (context, box) {
             final size = Size(box.maxWidth, box.maxHeight);
             return Stack(children: [
-              Positioned.fill(
-                child: DecoratedBox(
-                  decoration: BoxDecoration(gradient: landscapeGradient(e.slug)),
-                ),
-              ),
+              Positioned.fill(child: SpriteStripes(e.slug)),
               Positioned.fill(
                 child: GestureDetector(
                   onDoubleTapDown: (d) => _lastTap = d.localPosition,
@@ -387,18 +477,21 @@ class _FullPageViewerState extends State<_FullPageViewer> {
                       key: ValueKey(_frame),
                       duration: const Duration(seconds: 1),
                       repeat: false,
-                      child: _decorated(
-                        SizedBox.expand(
-                          child: CustomPaint(
-                            painter: SpriteFramePainter(
-                              sheet: widget.sheet,
-                              ecosystem: e,
-                              frame: _frame,
-                              quality: FilterQuality.high,
+                      child: Stack(fit: StackFit.expand, children: [
+                        SpriteStripes(e.slug),
+                        _decorated(
+                          SizedBox.expand(
+                            child: CustomPaint(
+                              painter: SpriteFramePainter(
+                                sheet: _sheet,
+                                ecosystem: e,
+                                frame: _frame,
+                                quality: FilterQuality.high,
+                              ),
                             ),
                           ),
                         ),
-                      ),
+                      ]),
                     ),
                   ),
                 ),
@@ -421,6 +514,14 @@ class _FullPageViewerState extends State<_FullPageViewer> {
                           style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w800, fontSize: 16, shadows: [Shadow(blurRadius: 6)]),
                         ),
                       ),
+                      Tooltip(
+                        message: _filter.title,
+                        child: DecoratedBox(
+                          decoration: const BoxDecoration(color: Colors.black54, shape: BoxShape.circle),
+                          child: Padding(padding: const EdgeInsets.all(8), child: Icon(_filter.icon, size: 20, color: Colors.white)),
+                        ),
+                      ),
+                      const SizedBox(width: 8),
                       IconButton.filledTonal(
                         tooltip: context.tr('Close'),
                         icon: const Icon(Icons.close),
@@ -436,9 +537,33 @@ class _FullPageViewerState extends State<_FullPageViewer> {
                 left: 0,
                 right: 0,
                 child: SafeArea(
-                  child: Padding(
-                    padding: const EdgeInsets.only(bottom: 16),
-                    child: Center(
+                  child: Column(mainAxisSize: MainAxisSize.min, children: [
+                    if (_panelOpen)
+                      ConstrainedBox(
+                        constraints: BoxConstraints(maxHeight: size.height * 0.36),
+                        child: Material(
+                          color: Colors.black.withValues(alpha: 0.72),
+                          child: Column(mainAxisSize: MainAxisSize.min, children: [
+                            SizedBox(height: 3, child: _busy ? const LinearProgressIndicator() : null),
+                            Flexible(
+                              child: Scrollbar(
+                                controller: _panelScroll,
+                                thumbVisibility: true,
+                                child: SingleChildScrollView(
+                                  controller: _panelScroll,
+                                  padding: const EdgeInsets.fromLTRB(16, 8, 16, 8),
+                                  child: Align(
+                                    alignment: Alignment.centerLeft,
+                                    child: FilterGrid(selected: _filter, onSelect: _selectFilter),
+                                  ),
+                                ),
+                              ),
+                            ),
+                          ]),
+                        ),
+                      ),
+                    Padding(
+                      padding: const EdgeInsets.only(top: 8, bottom: 16),
                       child: Material(
                         color: Colors.black54,
                         borderRadius: BorderRadius.circular(28),
@@ -447,11 +572,17 @@ class _FullPageViewerState extends State<_FullPageViewer> {
                           IconButton(tooltip: 'Zoom out', color: Colors.white, icon: const Icon(Icons.zoom_out), onPressed: () => _zoomBy(1 / 1.5, size)),
                           IconButton(tooltip: 'Reset', color: Colors.white, icon: const Icon(Icons.center_focus_strong), onPressed: () => setState(() => _tc.value = Matrix4.identity())),
                           IconButton(tooltip: 'Zoom in', color: Colors.white, icon: const Icon(Icons.zoom_in), onPressed: () => _zoomBy(1.5, size)),
+                          IconButton(
+                            tooltip: _panelOpen ? 'Hide filters' : 'Show filters',
+                            color: Colors.white,
+                            icon: Icon(_panelOpen ? Icons.filter_list_off : Icons.filter_list),
+                            onPressed: () => setState(() => _panelOpen = !_panelOpen),
+                          ),
                           IconButton(tooltip: context.tr('next'), color: Colors.white, icon: const Icon(Icons.chevron_right), onPressed: () => _step(1)),
                         ]),
                       ),
                     ),
-                  ),
+                  ]),
                 ),
               ),
             ]);

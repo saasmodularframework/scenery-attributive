@@ -1,6 +1,6 @@
-# Scenery Attributive
+# Scenery Attributive Application
 
-An advanced, responsive 3D and 2D ecosystem and panorama explorer built with Flutter Web, featuring containerized real-time telemetry pipelines. This application allows users to seamlessly navigate through global biomes, render interactive 3D `.glb` models, run transparent sprite-sheet animations, and monitor real-time AI-augmented ecological metrics via Parallel.ai, Open-Meteo, Columnar OLAP Query, and Grafana MCP.
+An advanced, responsive 3D and 2D ecosystem and panorama explorer developed as mobile application, featuring containerized real-time telemetry pipelines. This application allows users to seamlessly navigate through global biomes, render interactive 3D `.glb` models, execute transparent sprite-sheet animations, and monitor real-time AI-augmented ecological metrics via Parallel.ai, Open-Meteo, Columnar OLAP Query, and Grafana MCP.
 
 ## Key Features
 
@@ -49,17 +49,18 @@ The application includes four specialized analytics pages powered by NASA satell
 
 ## Tech Stack
 
-- **Framework**: [Flutter Web](https://flutter.dev) (v3.0+)
+- **Framework**: [Flutter Application](https://flutter.dev) (v3.0+)
 - **Language**: [Dart](https://dart.dev)
 - **3D Rendering**: `model_viewer_plus` (Google Model Viewer wrapper)
 - **Networking & Concurrency**: `dio` with asynchronous parallel stream handling (`Future.wait`)
 - **AI & Analytics**: Parallel.ai Search API, Open-Meteo API, Columnar DB, Grafana MCP Server
 - **Icons & Styling**: `font_awesome_flutter`, custom `CustomPainter` glassmorphism widgets
+- **Deployment**: [Vercel](https://vercel.com/)
 
 ## Project Structure
 
 ```
-animation-panoramas-website/
+scenery-attributive/
 ├── assets/
 │   ├── models/            # .glb 3D asset files
 │   ├── sprites/           # multi-frame sprite sheets
@@ -71,7 +72,7 @@ animation-panoramas-website/
 │   │   └── network/
 │   │       └── dio_client.dart # Shared Dio client
 │   ├── l10n/
-│   │   └── app_strings.dart    # Localization delegate + merged 6-language strings, language menu list
+│   │   └── app_strings.dart    # Localization delegate, language strings, language menu list
 │   ├── models/
 │   │   └── ecosystem.dart      # Core data models and background schemas
 │   ├── pages/
@@ -141,7 +142,7 @@ To spin up the local OLAP database and Grafana MCP server infrastructure:
 docker-compose up -d
 ```
 
-To run the Flutter Web application locally:
+To execute the Flutter Application locally:
 
 ```bash
 flutter pub get
@@ -174,7 +175,7 @@ dart run bin/server.dart
 
 ## Sending the survey and questionnaire
 
-Both forms send their answers to the email address typed into the form, by [EmailJS](https://www.emailjs.com).
+Both forms send their technical answers to the email address typed into the form, by [EmailJS](https://www.emailjs.com).
 The email service and a template that uses `{{to_email}}` as recipient and `{{subject}}` / `{{message}}` as content has been created.
 
 ```sh
@@ -183,6 +184,8 @@ flutter build web --release \
   --dart-define=EMAILJS_TEMPLATE_ID=template_xxx \
   --dart-define=EMAILJS_PUBLIC_KEY=xxxx
 ```
+
+
 
 
 
