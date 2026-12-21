@@ -149,7 +149,7 @@ flutter pub get
 flutter run -d chrome
 ```
 
-## Web build: required SQLite files
+## DB build: SQLite files
 
 `sqflite_common_ffi_web` needs two files in `web/` or every database page
 (Notes, Chart, Coding Agenda, Admin) shows the loading spinner forever.
@@ -160,7 +160,7 @@ dart run sqflite_common_ffi_web:setup
 flutter build web --release
 ```
 
-## Scenery page, repository explorer and rate banner
+## Scenery / Repository explorer / Rate banner
 
 - **Scenery** (`pages/scenery.dart`, `widgets/scenery_avatar.dart`): each scene sprite is a circle avatar built with `octo_image` (`OctoImage.fromSet` with `OctoSet.circleAvatar`). The sprite files are 6 x 4 sheets, so the avatar crops the first frame; a coloured circle with the scene initial shows while loading or on error.
 - **Repository explorer** (`widgets/repo_explorer.dart`): every page has the app's repository structure at the left, built with `directory_tree`. It is pinned on screens 960 px wide or more and opens from the tree icon in the app bar on narrow ones. Tapping a page file opens that page; the box searches file names.
@@ -173,7 +173,7 @@ flutter build web --release
 dart run bin/server.dart
 ```
 
-## Sending the survey and questionnaire
+## Survey / Questionnaire
 
 Both forms send their technical answers to the email address typed into the form, by [EmailJS](https://www.emailjs.com).
 The email service and a template that uses `{{to_email}}` as recipient and `{{subject}}` / `{{message}}` as content has been created.
@@ -184,6 +184,7 @@ flutter build web --release \
   --dart-define=EMAILJS_TEMPLATE_ID=template_xxx \
   --dart-define=EMAILJS_PUBLIC_KEY=xxxx
 ```
+
 
 
 

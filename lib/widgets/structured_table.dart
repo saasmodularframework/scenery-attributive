@@ -90,7 +90,6 @@ class TableCard extends StatelessWidget {
   final Widget child;
   final String? note;
   final bool sample;
-
   final TableTip? tip;
 
   @override
@@ -240,6 +239,8 @@ Widget pill(String text, Color bg) {
 }
 
 
+/// Info icon that opens a [TooltipCard] with a short, up-to-date summary of the
+/// table or chart it sits on (hover on desktop, tap on touch screens).
 class TableTipButton extends StatelessWidget {
   const TableTipButton({super.key, required this.tip, required this.color});
 

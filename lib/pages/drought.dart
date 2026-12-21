@@ -30,9 +30,7 @@ class DroughtPage extends StatelessWidget {
         icon: Icons.landscape,
         color: amber,
         children: [
-          // Live data first, then the static reference tables.
           LiveCards.droughtSoilMoisture(amber),
-          // Table 1 - region summary
           TableCard(
             title: 'Reference: Soil moisture anomaly by region',
             tip: droughtRegionsTip(),

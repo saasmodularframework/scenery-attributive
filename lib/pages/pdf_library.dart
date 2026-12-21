@@ -103,7 +103,7 @@ class _AdminLoginPageState extends State<AdminLoginPage> {
           child: Padding(
             padding: const EdgeInsets.all(16),
             child: Column(mainAxisSize: MainAxisSize.min, children: [
-              if (_first) const Padding(padding: EdgeInsets.only(bottom: 8), child: Text('No admin yet – these credentials will create the first one.')),
+              if (_first) const Padding(padding: EdgeInsets.only(bottom: 8), child: Text('ADMIN DASHBOARD')),
               TextField(controller: _n, decoration: InputDecoration(labelText: context.tr('name'))),
               TextField(controller: _p, obscureText: true, decoration: InputDecoration(labelText: context.tr('password')), onSubmitted: (_) => _submit()),
               if (_err != null) Padding(padding: const EdgeInsets.only(top: 8), child: Text(_err!, style: const TextStyle(color: Colors.red))),

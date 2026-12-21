@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import '../data/chart_tips.dart';
 import '../data/telemetry_datasets.dart';
 import '../data/ecosystems.dart';
 import '../pages_registry.dart';
@@ -48,6 +49,7 @@ class SourceCard extends StatelessWidget {
     return TableCard(
       title: 'About this dataset',
       color: color,
+      tip: datasetTip(dataset),
       child: Padding(
         padding: const EdgeInsets.all(4),
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -100,6 +102,7 @@ class DatasetTableCard extends StatelessWidget {
     return TableCard(
       title: title ?? 'Raw dataset (${dataset.unit})',
       color: color,
+      tip: datasetTip(dataset),
       child: Column(children: [
         gridTable(
           headers: dataset.columns,
@@ -127,7 +130,6 @@ class DatasetTableCard extends StatelessWidget {
 
 enum LiveMetric { precipitation, temperature, soilMoisture, evapotranspiration }
 
-/// Seven-day live telemetry table from Open-Meteo for the first scene's coordinates.
 class LiveTelemetryCard extends StatefulWidget {
   const LiveTelemetryCard({super.key, required this.metric, required this.color});
   final LiveMetric metric;
@@ -177,6 +179,18 @@ class _LiveTelemetryCardState extends State<LiveTelemetryCard> {
     }
   }
 
+  List<DailyReading>? _latest;
+
+  TableTip? _tip(_Spec spec) {
+    final rows = _latest;
+    if (rows == null || rows.isEmpty) return null;
+    final v = spec.pick(rows.last);
+    return TableTip('Latest reading', [
+      '${rows.last.isoDate}: ${v == null ? 'n/a' : '${v.toStringAsFixed(2)} ${spec.unit}'}',
+      '${rows.length} days shown',
+    ]);
+  }
+
   @override
   Widget build(BuildContext context) {
     final spec = _spec;
@@ -185,6 +199,7 @@ class _LiveTelemetryCardState extends State<LiveTelemetryCard> {
       title: spec.title,
       color: widget.color,
       note: '${spec.note} Open-Meteo, ${eco.title} (${eco.lat}, ${eco.lng}).',
+      tip: _tip(spec),
       child: FutureBuilder<List<DailyReading>>(
         future: _future,
         builder: (context, snap) {
@@ -206,6 +221,11 @@ class _LiveTelemetryCardState extends State<LiveTelemetryCard> {
             ]);
           }
           final rows = snap.data!;
+          if (!identical(_latest, rows)) {
+            WidgetsBinding.instance.addPostFrameCallback((_) {
+              if (mounted) setState(() => _latest = rows);
+            });
+          }
           return gridTable(
             headers: ['Date', spec.unit],
             headerColor: Color.lerp(widget.color, Colors.black, 0.35)!,
