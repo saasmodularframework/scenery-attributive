@@ -9,7 +9,9 @@ import 'package:iconify_flutter_plus/iconify_flutter_plus.dart';
 import 'package:iconify_flutter_plus/icons/mdi.dart';
 import 'package:remixicon/remixicon.dart';
 
+import '../data/ecosystems.dart';
 import '../l10n/app_strings.dart';
+import '../models/ecosystem.dart';
 import '../pages_registry.dart';
 import '../services/rss_pdf_service.dart';
 import '../widgets/page_shell.dart';
@@ -30,10 +32,10 @@ const List<String> _spriteVersions = [
 ];
 
 const List<String> _sprites = [
-  'Sprite A',
-  'Sprite B',
-  'Sprite C',
-  'Sprite D',
+  'Sprite Row',
+  'Sprite Row',
+  'Sprite Row',
+  'Sprite Row',
 ];
 
 class AboutPage extends StatefulWidget {
@@ -47,6 +49,7 @@ class _AboutPageState extends State<AboutPage> {
   int _replaySeed = 0;
   Timer? _t;
   final _r = Random();
+  late final List<Ecosystem> _ecosystems = getEcosystems();
 
   @override
   void initState() {
@@ -108,7 +111,7 @@ class _AboutPageState extends State<AboutPage> {
         ),
       );
 
-  Widget _spriteGrid(String sprite) => Card(
+  Widget _spriteGrid(String title, List<Ecosystem> items) => Card(
         child: Padding(
           padding: const EdgeInsets.all(14),
           child: Column(
@@ -118,32 +121,43 @@ class _AboutPageState extends State<AboutPage> {
                 children: [
                   Expanded(
                     child: Text(
-                      sprite,
+                      title,
                       style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
                     ),
                   ),
-                  Text('${_spriteVersions.length} versions'),
+                  Text('${items.length} sprites'),
                 ],
               ),
               const SizedBox(height: 10),
               GridView.builder(
                 shrinkWrap: true,
                 physics: const NeverScrollableScrollPhysics(),
-                itemCount: _spriteVersions.length,
+                itemCount: items.length,
                 gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
                   crossAxisCount: 5,
-                  mainAxisSpacing: 6,
-                  crossAxisSpacing: 6,
-                  childAspectRatio: 2.0,
+                  mainAxisSpacing: 8,
+                  crossAxisSpacing: 8,
+                  childAspectRatio: 1.0,
                 ),
-                itemBuilder: (context, index) => Container(
-                  alignment: Alignment.center,
-                  decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(6),
-                    border: Border.all(color: Theme.of(context).dividerColor),
-                  ),
-                  child: Text(_spriteVersions[index]),
-                ),
+                itemBuilder: (context, index) {
+                  final scene = items[index];
+                  return Container(
+                    padding: const EdgeInsets.all(6),
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(8),
+                      border: Border.all(color: Theme.of(context).dividerColor),
+                    ),
+                    child: Image.asset(
+                      scene.spritePath,
+                      fit: BoxFit.contain,
+                      opacity: const AlwaysStoppedAnimation<double>(0.4),
+                      errorBuilder: (_, __, ___) => const Icon(
+                        Icons.broken_image_outlined,
+                        size: 20,
+                      ),
+                    ),
+                  );
+                },
               ),
             ],
           ),
@@ -194,8 +208,11 @@ class _AboutPageState extends State<AboutPage> {
             ],
           ),
           const SizedBox(height: 20),
-          for (final sprite in _sprites) ...[
-            _spriteGrid(sprite),
+          for (var i = 0; i < _sprites.length; i++) ...[
+            _spriteGrid(
+              '${_sprites[i]} (${_spriteVersions[i % _spriteVersions.length]})',
+              _ecosystems,
+            ),
             const SizedBox(height: 12),
           ],
         ],

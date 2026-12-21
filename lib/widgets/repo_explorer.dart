@@ -15,6 +15,7 @@ const Map<String, String> pageSources = {
   'landscape': 'lib/pages/landscape.dart',
   'gallery': 'lib/pages/gallery.dart',
   'gradation': 'lib/pages/gradation.dart',
+  'review': 'lib/pages/review.dart',
   'pictures': 'lib/pages/media.dart/PicturesPage',
   'videos': 'lib/pages/media.dart/VideosPage',
   'videos-vimeo': 'lib/pages/media.dart/VimeoPage',

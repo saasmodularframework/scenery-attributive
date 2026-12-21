@@ -10,7 +10,6 @@ import '../pages_registry.dart';
 class ClimateCarousel extends StatefulWidget {
   const ClimateCarousel({super.key, required this.slug, required this.title, required this.icon, required this.color, this.tip});
   final String slug, title;
-
   final TableTip? tip;
   final IconData icon;
   final Color color;

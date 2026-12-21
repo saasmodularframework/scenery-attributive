@@ -33,7 +33,6 @@ class PrecipitationPage extends StatelessWidget {
         icon: Icons.water_drop,
         color: blue,
         children: [
-
           LiveCards.precipitationNow(blue),
 
           TableCard(

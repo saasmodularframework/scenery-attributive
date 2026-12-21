@@ -101,7 +101,7 @@ flutter:
   uses-material-design: true
   generate: true
   assets:
-    - assets/models/
-    - assets/sprites/
-    - assets/videos/
-    - assets/gifs/
+      - assets/models/
+      - assets/sprites/
+      - assets/videos/
+      - assets/gifs/
