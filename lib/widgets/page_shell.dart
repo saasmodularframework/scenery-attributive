@@ -14,6 +14,7 @@ import '../l10n/app_strings.dart';
 import '../models/ecosystem.dart';
 import '../pages_registry.dart';
 import 'animated_switcher_translation.dart';
+import 'gradation_title.dart';
 import 'rate_banner.dart';
 import 'repo_explorer.dart';
 import 'snack.dart';
@@ -106,7 +107,6 @@ class _PageShellState extends State<PageShell> {
     final eco = widget.ecosystem ?? getEcosystems().first;
     final loading = _booting || widget.busy;
     final trail = [context.tr('home'), ...widget.crumbs];
-    // Wide screens pin the repository explorer at the left; narrow ones use a drawer.
     final wide = MediaQuery.sizeOf(context).width >= 960;
     final content = _buildContent(context, eco, loading, trail);
     return Scaffold(
@@ -121,7 +121,7 @@ class _PageShellState extends State<PageShell> {
         title: Row(children: [
           const Iconify(Mdi.panorama_horizontal, size: 22),
           const SizedBox(width: 8),
-          Expanded(child: AutoSizeText(widget.title, maxLines: 1, minFontSize: 12)),
+          Expanded(child: GradationTitleText(widget.title, autoSize: true)),
         ]),
         actions: [
           if (!wide)
@@ -132,7 +132,6 @@ class _PageShellState extends State<PageShell> {
                 onPressed: () => Scaffold.of(c).openDrawer(),
               ),
             ),
-          // Manual trigger for the SmartSnack messages (they also appear automatically on every page).
           IconButton(
             tooltip: context.tr('Notifications'),
             icon: const Icon(Icons.notifications_none),
@@ -186,7 +185,7 @@ class _PageShellState extends State<PageShell> {
               items: [
                 for (int i = 0; i < trail.length; i++)
                   BreadCrumbItem(
-                    content: Text(trail[i],
+                    content: Text(trail[i].toUpperCase(),
                         style: TextStyle(fontWeight: i == trail.length - 1 ? FontWeight.bold : FontWeight.normal)),
                     onTap: i == trail.length - 1 ? null : () => _openCrumb(context, i),
                   ),
@@ -221,7 +220,7 @@ class _AppDrawer extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final children = <Widget>[
-      DrawerHeader(child: Align(alignment: Alignment.bottomLeft, child: Text(context.tr('menu'), style: Theme.of(context).textTheme.headlineSmall))),
+      DrawerHeader(child: Align(alignment: Alignment.bottomLeft, child: Text(context.tr('menu').toUpperCase(), style: Theme.of(context).textTheme.headlineSmall))),
     ];
     String? lastGroup;
     for (final p in appPages) {
@@ -230,7 +229,7 @@ class _AppDrawer extends StatelessWidget {
         children.add(const Divider());
         children.add(Padding(
           padding: const EdgeInsets.fromLTRB(16, 4, 16, 4),
-          child: Text(_groupTitles[p.group]!, style: Theme.of(context).textTheme.labelLarge),
+          child: Text(_groupTitles[p.group]!.toUpperCase(), style: Theme.of(context).textTheme.labelLarge),
         ));
       } else if (p.group != lastGroup && lastGroup != null) {
         children.add(const Divider());
@@ -240,7 +239,7 @@ class _AppDrawer extends StatelessWidget {
         dense: true,
         selected: p.slug == currentSlug,
         leading: const Iconify(Mdi.chevron_right),
-        title: Text(p.title),
+        title: Text(p.title.toUpperCase()),
         onTap: () {
           Navigator.pop(context);
           if (p.slug != currentSlug) openPage(context, p.slug);
