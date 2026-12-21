@@ -14,7 +14,9 @@ import 'pages/scenes.dart';
 import 'pages/scenery.dart';
 import 'pages/landscape.dart';
 import 'pages/gallery.dart';
+import 'pages/gradation.dart';
 import 'pages/earth_science.dart';
+import 'pages/allocated_science.dart';
 import 'pages/precipitation.dart';
 import 'pages/temperature.dart';
 import 'pages/vegetation.dart';
@@ -45,10 +47,12 @@ final List<PageInfo> appPages = [
   PageInfo('scenery', 'Scenery', 'Sprites of all seven scenes as circle avatars (octo_image).', () => const SceneryPage()),
   PageInfo('landscape', 'Landscape', 'Every sprite frame on a grid with kaleidoscope animation and full-page zoom.', () => const LandscapePage()),
   PageInfo('gallery', 'Gallery', '30 sprite images with 30 CoreImage filters chosen by icon.', () => const GalleryPage()),
+  PageInfo('gradation', 'Gradation', 'Every sprite as an animated radar (triangle, square, octagon) in a draggable staggered grid.', () => const GradationPage()),
   PageInfo('pictures', 'Pictures', 'Vertical carousel of sprite sheets with zoom.', () => const PicturesPage()),
   PageInfo('videos', 'Videos', 'Seven scene videos, autoplay and muted.', () => const VideosPage()),
   PageInfo('videos-vimeo', 'Videos Vimeo', 'Seven Vimeo players.', () => const VimeoPage()),
   PageInfo('earth-science', 'Earth Science', 'NASA satellite analytics: precipitation, temperature, vegetation and drought.', () => const EarthSciencePage(), group: 'climate'),
+  PageInfo('allocated-science', 'Allocated Science', 'One solid table of all Earth Science data: precipitation, temperature, vegetation and drought (dense_table).', () => const AllocatedSciencePage(), group: 'climate'),
   PageInfo('precipitation', 'Precipitation', 'Global precipitation anomaly by year.', () => const PrecipitationPage(), group: 'climate'),
   PageInfo('temperature', 'Temperature', 'Global temperature anomaly by decade.', () => const TemperaturePage(), group: 'climate'),
   PageInfo('vegetation', 'Vegetation', 'Vegetation index trend by continent.', () => const VegetationPage(), group: 'climate'),

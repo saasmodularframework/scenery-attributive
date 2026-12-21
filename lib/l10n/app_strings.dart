@@ -311,7 +311,7 @@ static const supported = [
   static const _v = <String, Map<String, String>>{
     'en': {
       'home': 'Home', 'main': 'Main', 'scenes': 'Scenes', 'pictures': 'Pictures', 'videos': 'Videos',
-      'landscape': 'Landscape', 'gallery': 'Gallery',
+      'landscape': 'Landscape', 'gallery': 'Gallery', 'gradation': 'Gradation',
       'vimeo': 'Videos (Vimeo)', 'contact': 'Contact', 'about': 'About', 'services': 'App dev services',
       'agenda': 'Coding agenda', 'notes': 'Notes', 'chart': 'Charts', 'pdf': 'PDF library', 'admin': 'Admin',
       'more': 'More', 'prev': 'Prev', 'next': 'Next', 'scene3d': '3D SCENE', 'scene2d': '2D SCENE',

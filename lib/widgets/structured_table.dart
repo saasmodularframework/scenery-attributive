@@ -6,6 +6,9 @@ Color scale(double t, Color a, Color b, [Color? mid]) {
   return t < 0.5 ? Color.lerp(a, mid, t * 2)! : Color.lerp(mid, b, (t - 0.5) * 2)!;
 }
 
+const Color tableGrayDark = Color(0xFF2E2E2E);
+const Color tableGrayLight = Color(0xFFE4E4E4);
+
 Color onColor(Color c) => c.computeLuminance() > 0.5 ? Colors.black87 : Colors.white;
 
 class DataPageBody extends StatelessWidget {
@@ -88,7 +91,7 @@ class TableCard extends StatelessWidget {
     final dark = Theme.of(context).brightness == Brightness.dark;
     return Card(
    
-      color: dark ? const Color(0xE61B2028) : Colors.white.withValues(alpha: 0.70),
+      color: dark ? tableGrayDark : tableGrayLight,
       surfaceTintColor: Colors.transparent,
       margin: const EdgeInsets.only(bottom: 16),
       clipBehavior: Clip.antiAlias,
@@ -120,7 +123,7 @@ class TableCard extends StatelessWidget {
           Padding(
             padding: const EdgeInsets.all(8),
             child: DefaultTextStyle.merge(
-              style: TextStyle(color: dark ? Colors.white70 : Colors.black87),
+              style: TextStyle(color: dark ? tableGrayLight : tableGrayDark),
               child: child,
             ),
           ),
@@ -131,7 +134,7 @@ class TableCard extends StatelessWidget {
                   style: TextStyle(
                       fontSize: 12,
                       fontStyle: FontStyle.italic,
-                      color: dark ? Colors.white60 : Colors.black54)),
+                      color: dark ? tableGrayLight.withValues(alpha: 0.75) : tableGrayDark.withValues(alpha: 0.75))),
             ),
         ],
       ),

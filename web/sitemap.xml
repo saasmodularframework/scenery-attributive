@@ -26,6 +26,16 @@
         <priority>0.7</priority>
     </url>
     <url>
+        <loc>https://scenery-attributive.vercel.app/gradation</loc>
+        <changefreq>weekly</changefreq>
+        <priority>0.7</priority>
+    </url>
+    <url>
+        <loc>https://scenery-attributive.vercel.app/allocated-science</loc>
+        <changefreq>weekly</changefreq>
+        <priority>0.7</priority>
+    </url>
+    <url>
         <loc>https://scenery-attributive.vercel.app/pictures</loc>
         <changefreq>weekly</changefreq>
         <priority>0.7</priority>

@@ -6,7 +6,6 @@ import 'package:custom_rounded_rectangle_border/custom_rounded_rectangle_border.
 import 'package:flutter/material.dart';
 import 'package:flutter_dropdown_alert/alert_controller.dart';
 import 'package:flutter_dropdown_alert/model/data_alert.dart';
-import 'package:flutter_survey/flutter_survey.dart';
 import 'package:ntb_vistech_widgets/ntb_vistech_widgets.dart' as ntb;
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -218,104 +217,83 @@ class _FormBodyState extends State<_FormBody> {
             value: controller.state.isLoading ? null : math.min(controller.value, 1.0),
           ),
         ),
-        child: ListView(
-          physics: const AlwaysScrollableScrollPhysics(),
-          padding: const EdgeInsets.fromLTRB(12, 8, 12, 96),
-          children: [
-            Text(
-              widget.heading,
-              style: theme.textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.w800),
-            ),
-            const SizedBox(height: 4),
-            Text(widget.subtitle, style: theme.textTheme.bodyMedium),
-            const SizedBox(height: 10),
-            _ntbScope(
+        child: LayoutBuilder(builder: (context, box) {
+          final w = box.maxWidth;
+          const cols = 1; 
+          final side = math.max(12.0, (w - 900) / 2);
+          const gap = 12.0;
+          final inner = w - side * 2;
+          final cardW = (inner - gap * (cols - 1)) / cols;
+          final formW = math.min(inner, 640.0);
+          return ListView(
+            physics: const AlwaysScrollableScrollPhysics(),
+            padding: EdgeInsets.fromLTRB(side, 8, side, 96),
+            children: [
+              Text(
+                widget.heading,
+                style: theme.textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.w800),
+              ),
+              const SizedBox(height: 4),
+              Text(widget.subtitle, style: theme.textTheme.bodyMedium),
+              const SizedBox(height: 10),
+              _ntbScope(
+                Align(
+                  alignment: Alignment.centerLeft,
+                  child: ntb.NTBBadge(
+                    label: Text('${widget.items.length} items · model answers pre-selected'),
+                    variant: ntb.NTBBadgeVariant.verified,
+                  ),
+                ),
+              ),
+              const SizedBox(height: 12),
+              Wrap(
+                spacing: gap,
+                runSpacing: gap,
+                children: [
+                  for (final item in widget.items)
+                    SizedBox(
+                      width: cardW,
+                      child: _QuestionCard(
+                        key: ValueKey('${widget.storageKey}-${item.id}'),
+                        item: item,
+                        onChanged: (v) => _answers[item.id] = v,
+                      ),
+                    ),
+                ],
+              ),
+              const SizedBox(height: 16),
               Align(
                 alignment: Alignment.centerLeft,
-                child: ntb.NTBBadge(
-                  label: Text('${widget.items.length} items · model answers pre-selected'),
-                  variant: ntb.NTBBadgeVariant.verified,
+                child: SizedBox(
+                  width: formW,
+                  child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                    TextFormField(
+                      controller: _email,
+                      keyboardType: TextInputType.emailAddress,
+                      autofillHints: const [AutofillHints.email],
+                      validator: _validateEmail,
+                      decoration: InputDecoration(
+                        labelText: 'Your email (results are sent here)',
+                        prefixIcon: const Icon(Icons.mail_outline),
+                        helperText: 'Fill in your email, then pull down or press the button to send.',
+                        helperMaxLines: 2,
+                        border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
+                      ),
+                    ),
+                    const SizedBox(height: 12),
+                    _ntbScope(
+                      ntb.NTBButton(
+                        label: _saving ? 'Sending…' : widget.submitLabel,
+                        icon: const Icon(Icons.check),
+                        onPressed: _saving ? null : _send,
+                      ),
+                    ),
+                  ]),
                 ),
               ),
-            ),
-            const SizedBox(height: 12),
-            for (var i = 0; i < widget.items.length; i++)
-              Padding(
-                padding: const EdgeInsets.only(bottom: 12),
-                child: _QuestionSurvey(
-                  key: ValueKey('${widget.storageKey}-${widget.items[i].id}'),
-                  item: widget.items[i],
-                  onAnswer: (v) => _answers[widget.items[i].id] = v,
-                ),
-              ),
-            const SizedBox(height: 4),
-            TextFormField(
-              controller: _email,
-              keyboardType: TextInputType.emailAddress,
-              autofillHints: const [AutofillHints.email],
-              validator: _validateEmail,
-              decoration: InputDecoration(
-                labelText: 'Your email (results are sent here)',
-                prefixIcon: const Icon(Icons.mail_outline),
-                helperText: 'Fill in your email, then pull down or press the button to send.',
-                border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
-              ),
-            ),
-            const SizedBox(height: 12),
-            _ntbScope(
-              Align(
-                alignment: Alignment.centerLeft,
-                child: ntb.NTBButton(
-                  label: _saving ? 'Sending…' : widget.submitLabel,
-                  icon: const Icon(Icons.check),
-                  onPressed: _saving ? null : _send,
-                ),
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-}
-
-class _QuestionSurvey extends StatelessWidget {
-  final _FormItem item;
-  final ValueChanged<List<String>> onAnswer;
-
-  const _QuestionSurvey({super.key, required this.item, required this.onAnswer});
-
-  @override
-  Widget build(BuildContext context) {
-    final question = Question(
-      question: item.title,
-      isMandatory: true,
-      answerChoices: {for (final o in item.options) o: null},
-    );
-
-    final titleExtra = (item.title.length / 38).ceil() * 22.0;
-    final longOptions = item.options.where((o) => o.length > 34).length * 20.0;
-    final height = 74.0 +
-        titleExtra +
-        item.options.length * 46 +
-        longOptions +
-        (item.rubric.isEmpty ? 0 : 44);
-
-    return SizedBox(
-      height: height,
-      child: Survey(
-        initialData: [question],
-        builder: (context, q, update) {
-          return _QuestionCard(
-            key: ObjectKey(q),
-            item: item,
-            onChanged: (v) {
-              onAnswer(v);
-              update(v);
-            },
-            onReady: () => update(item.initial),
+            ],
           );
-        },
+        }),
       ),
     );
   }
@@ -324,13 +302,11 @@ class _QuestionSurvey extends StatelessWidget {
 class _QuestionCard extends StatefulWidget {
   final _FormItem item;
   final ValueChanged<List<String>> onChanged;
-  final VoidCallback onReady;
 
   const _QuestionCard({
     super.key,
     required this.item,
     required this.onChanged,
-    required this.onReady,
   });
 
   @override
@@ -339,14 +315,6 @@ class _QuestionCard extends StatefulWidget {
 
 class _QuestionCardState extends State<_QuestionCard> {
   late final Set<String> _selected = {...widget.item.initial};
-
-  @override
-  void initState() {
-    super.initState();
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (mounted) widget.onReady();
-    });
-  }
 
   void _toggle(String option) {
     setState(() {
