@@ -18,6 +18,7 @@ class HomeScreen extends StatelessWidget {
     'landscape': Icons.landscape_outlined,
     'gallery': Icons.auto_awesome_mosaic,
     'gradation': Icons.gradient,
+    'review': Icons.view_carousel_outlined,
     'pictures': Icons.photo_library,
     'videos': Icons.videocam,
     'videos-vimeo': Icons.smart_display,

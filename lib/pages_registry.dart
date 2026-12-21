@@ -15,6 +15,7 @@ import 'pages/scenery.dart';
 import 'pages/landscape.dart';
 import 'pages/gallery.dart';
 import 'pages/gradation.dart';
+import 'pages/review.dart';
 import 'pages/earth_science.dart';
 import 'pages/allocated_science.dart';
 import 'pages/precipitation.dart';
@@ -48,6 +49,7 @@ final List<PageInfo> appPages = [
   PageInfo('landscape', 'Landscape', 'Every sprite frame on a grid with kaleidoscope animation and full-page zoom.', () => const LandscapePage()),
   PageInfo('gallery', 'Gallery', '30 sprite images with 30 CoreImage filters chosen by icon.', () => const GalleryPage()),
   PageInfo('gradation', 'Gradation', 'Every sprite as an animated radar (triangle, square, octagon) in a draggable staggered grid.', () => const GradationPage()),
+  PageInfo('review', 'Review', 'Mobius carousel of animated GIFs made from the seven sprite sheets.', () => const ReviewPage()),
   PageInfo('pictures', 'Pictures', 'Vertical carousel of sprite sheets with zoom.', () => const PicturesPage()),
   PageInfo('videos', 'Videos', 'Seven scene videos, autoplay and muted.', () => const VideosPage()),
   PageInfo('videos-vimeo', 'Videos Vimeo', 'Seven Vimeo players.', () => const VimeoPage()),

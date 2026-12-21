@@ -2,7 +2,9 @@ import 'package:dense_table/dense_table.dart';
 import 'package:flutter/material.dart';
 
 import '../data/telemetry_datasets.dart';
+import '../data/chart_tips.dart';
 import '../widgets/page_shell.dart';
+import '../widgets/structured_table.dart' show TableTipButton;
 
 class AllocatedSciencePage extends StatelessWidget {
   const AllocatedSciencePage({super.key});
@@ -21,6 +23,15 @@ class AllocatedSciencePage extends StatelessWidget {
     return out;
   }
 
+  static TableTip _tip(int records) => TableTip(
+        '$records records',
+        [
+          for (final d in telemetryDatasets)
+            '${d.title}: ${d.rows.last[0]}, ${d.columns[1]} ${d.rows.last[1]} ${d.unit}',
+        ],
+        subtitle: 'Latest record of each dataset',
+      );
+
   @override
   Widget build(BuildContext context) {
     final data = _records();
@@ -32,12 +43,17 @@ class AllocatedSciencePage extends StatelessWidget {
       child: Column(children: [
         Padding(
           padding: const EdgeInsets.fromLTRB(16, 10, 16, 6),
-          child: Text(
-            '${data.length} records from ${telemetryDatasets.length} Earth Science datasets '
-            '(${telemetryDatasets.map((d) => d.title).join(', ')})',
-            textAlign: TextAlign.center,
-            style: Theme.of(context).textTheme.bodyMedium,
-          ),
+          child: Row(mainAxisAlignment: MainAxisAlignment.center, children: [
+            Flexible(
+              child: Text(
+                '${data.length} records from ${telemetryDatasets.length} Earth Science datasets '
+                '(${telemetryDatasets.map((d) => d.title).join(', ')})',
+                textAlign: TextAlign.center,
+                style: Theme.of(context).textTheme.bodyMedium,
+              ),
+            ),
+            TableTipButton(color: Theme.of(context).colorScheme.primary, tip: _tip(data.length)),
+          ]),
         ),
         Expanded(
           child: Padding(

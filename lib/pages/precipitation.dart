@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../data/chart_tips.dart';
 import '../data/telemetry_datasets.dart';
 import '../l10n/app_strings.dart';
 import '../widgets/telemetry_widgets.dart';
@@ -32,11 +33,12 @@ class PrecipitationPage extends StatelessWidget {
         icon: Icons.water_drop,
         color: blue,
         children: [
-          // Live data first, then the static reference tables.
+
           LiveCards.precipitationNow(blue),
 
           TableCard(
             title: 'Reference: Anomaly by year',
+            tip: precipitationYearsTip(),
             color: blue,
             sample: true,
             note: 'Anomaly = yearly mean minus long-term mean ($_globalMean mm/day).',
@@ -67,12 +69,14 @@ class PrecipitationPage extends StatelessWidget {
 
           TableCard(
             title: 'Chart: Anomaly by year (fl_chart)',
+            tip: precipitationYearsTip(),
             color: blue,
             child: const PrecipitationYearBars(),
           ),
 
           TableCard(
             title: 'Reference: Ocean, land and global change',
+            tip: oceanLandGlobalTip(),
             color: Colors.teal.shade700,
             sample: true,
             child: gridTable(
@@ -90,12 +94,14 @@ class PrecipitationPage extends StatelessWidget {
 
           TableCard(
             title: 'Chart: Ocean, land and global change (fl_chart)',
+            tip: oceanLandGlobalTip(),
             color: Colors.teal.shade700,
             child: const OceanLandGlobalScatter(),
           ),
 
           TableCard(
             title: 'Reference: Anomaly classes',
+            tip: anomalyClassesTip(),
             color: Colors.indigo.shade600,
             note: 'Large anomalies on maps are usually +/-50% of a location\'s average.',
             child: gridTable(
@@ -114,12 +120,14 @@ class PrecipitationPage extends StatelessWidget {
           ),
           TableCard(
             title: 'Chart: Anomaly classes (fl_chart)',
+            tip: anomalyClassesTip(),
             color: Colors.indigo.shade600,
             child: const AnomalyClassDonut(),
           ),
 
           TableCard(
             title: 'Canvas chart: choose data and how many points to plot',
+            tip: precipitationCanvasTip(),
             color: blue,
             child: DataCanvasChart(
               fileName: 'precipitation',
