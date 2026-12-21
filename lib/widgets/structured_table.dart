@@ -1,4 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:remixicon/remixicon.dart';
+import 'package:tooltip_card/tooltip_card.dart';
+
+import '../data/chart_tips.dart';
 
 Color scale(double t, Color a, Color b, [Color? mid]) {
   t = t.clamp(0.0, 1.0);
@@ -78,6 +82,7 @@ class TableCard extends StatelessWidget {
     required this.child,
     this.note,
     this.sample = false,
+    this.tip,
   });
 
   final String title;
@@ -85,6 +90,8 @@ class TableCard extends StatelessWidget {
   final Widget child;
   final String? note;
   final bool sample;
+
+  final TableTip? tip;
 
   @override
   Widget build(BuildContext context) {
@@ -117,6 +124,7 @@ class TableCard extends StatelessWidget {
                     child: const Text('sample values',
                         style: TextStyle(color: Colors.white, fontSize: 11)),
                   ),
+                if (tip != null) TableTipButton(tip: tip!, color: onColor(color)),
               ],
             ),
           ),
@@ -229,4 +237,49 @@ Widget pill(String text, Color bg) {
           style: TextStyle(color: onColor(bg), fontWeight: FontWeight.bold, fontSize: 12)),
     ),
   );
+}
+
+
+class TableTipButton extends StatelessWidget {
+  const TableTipButton({super.key, required this.tip, required this.color});
+
+  final TableTip tip;
+  final Color color;
+
+  @override
+  Widget build(BuildContext context) {
+    return TooltipCard.builder(
+      triggerMode: const {WhenContentVisible.pressButton, WhenContentVisible.hoverButton},
+      whenContentHide: WhenContentHide.pressOutSide,
+      placementSide: TooltipCardPlacementSide.bottomEnd,
+      beakEnabled: true,
+      constraints: const BoxConstraints(maxWidth: 340),
+      child: Padding(
+        padding: const EdgeInsets.only(left: 8),
+        child: Semantics(
+          button: true,
+          label: 'Data summary: ${tip.title}',
+          child: Icon(RemixIcons.information_line, size: 22, color: color),
+        ),
+      ),
+      builder: (context, close) => TooltipCardContent(
+        icon: const Icon(RemixIcons.information_line),
+        iconColor: Theme.of(context).colorScheme.primary,
+        title: tip.title,
+        subtitle: tip.subtitle,
+        content: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            for (final l in tip.lines)
+              Padding(
+                padding: const EdgeInsets.only(bottom: 4),
+                child: Text(l),
+              ),
+          ],
+        ),
+        onClose: close,
+      ),
+    );
+  }
 }

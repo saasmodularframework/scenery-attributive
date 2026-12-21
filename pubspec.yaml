@@ -85,9 +85,13 @@ dependencies:
   flutter_radar_animation: ^1.0.3
   reorderable_staggered_scroll_view: ^0.0.2
   dense_table: ^1.5.0
+  mobius_carousel: ^0.3.3
   marker: ^0.6.0
   marker_widget: ^4.1.0
   flutter_gradient_animation_text: ^1.0.2
+  counter_animation_enhanced: ^1.0.4
+  remixicon: ^4.9.3
+  tooltip_card: ^2.9.0
 
 dependency_overrides:
   intl: ^0.20.3

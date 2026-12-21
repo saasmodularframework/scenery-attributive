@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../data/chart_tips.dart';
 import '../data/telemetry_datasets.dart';
 import '../l10n/app_strings.dart';
 import '../widgets/telemetry_widgets.dart';
@@ -34,6 +35,7 @@ class DroughtPage extends StatelessWidget {
           // Table 1 - region summary
           TableCard(
             title: 'Reference: Soil moisture anomaly by region',
+            tip: droughtRegionsTip(),
             color: amber,
             child: gridTable(
               headers: const ['Region', 'Year', 'Soil moisture'],
@@ -63,6 +65,7 @@ class DroughtPage extends StatelessWidget {
 
           TableCard(
             title: 'Graph: Soil moisture anomaly by region (flutter_graph_view)',
+            tip: droughtRegionsTip(),
             color: amber,
             child: const SoilMoistureGraph(),
           ),
@@ -70,6 +73,7 @@ class DroughtPage extends StatelessWidget {
 
           TableCard(
             title: 'Reference: Average annual rainfall (mm)',
+            tip: droughtRainfallTip(),
             color: Colors.cyan.shade700,
             note: 'Western Cape is far below the national average.',
             child: gridTable(
@@ -90,6 +94,7 @@ class DroughtPage extends StatelessWidget {
 
           TableCard(
             title: 'Graph: Average annual rainfall (flutter_graph_view)',
+            tip: droughtRainfallTip(),
             color: Colors.cyan.shade700,
             child: const RainfallGraph(),
           ),
@@ -97,6 +102,7 @@ class DroughtPage extends StatelessWidget {
    
           TableCard(
             title: 'Reference: Australia 2018 winter wheat, change vs last year',
+            tip: droughtWheatTip(),
             color: Colors.deepOrange.shade600,
             child: gridTable(
               headers: const ['Report', 'Crop', 'Area', 'Expected yield'],
@@ -115,12 +121,14 @@ class DroughtPage extends StatelessWidget {
 
           TableCard(
             title: 'Graph: Australia 2018 winter wheat (flutter_graph_view)',
+            tip: droughtWheatTip(),
             color: Colors.deepOrange.shade600,
             child: const WinterWheatGraph(),
           ),
 
           TableCard(
             title: 'Reference: California 2015 and key figures',
+            tip: droughtCaliforniaTip(),
             color: Colors.purple.shade600,
             child: gridTable(
               headers: const ['Measure', 'Value'],
@@ -143,12 +151,14 @@ class DroughtPage extends StatelessWidget {
           ),
           TableCard(
             title: 'Graph: California 2015 and key figures (flutter_graph_view)',
+            tip: droughtCaliforniaTip(),
             color: Colors.purple.shade600,
             child: const California2015Graph(),
           ),
 
           TableCard(
             title: 'Canvas chart: choose data and how many points to plot',
+            tip: droughtCanvasTip(),
             color: amber,
             child: DataCanvasChart(
               fileName: 'drought',

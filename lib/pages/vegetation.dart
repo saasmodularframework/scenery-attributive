@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../data/chart_tips.dart';
 import '../data/telemetry_datasets.dart';
 import '../l10n/app_strings.dart';
 import '../widgets/telemetry_widgets.dart';
@@ -41,6 +42,7 @@ class VegetationPage extends StatelessWidget {
 
           TableCard(
             title: 'Reference: Greenness index by continent and decade',
+            tip: vegetationContinentTip(),
             color: green,
             sample: true,
             child: gridTable(
@@ -62,12 +64,14 @@ class VegetationPage extends StatelessWidget {
 
           TableCard(
             title: 'Chart: Greenness index by continent (Syncfusion)',
+            tip: vegetationContinentTip(),
             color: green,
             child: const GreennessLines(),
           ),
 
           TableCard(
             title: 'Reference: Trend ranking (2000s to 2020s)',
+            tip: vegetationRankingTip(),
             color: Colors.lime.shade800,
             sample: true,
             child: gridTable(
@@ -96,12 +100,14 @@ class VegetationPage extends StatelessWidget {
 
           TableCard(
             title: 'Chart: Trend ranking (Syncfusion)',
+            tip: vegetationRankingTip(),
             color: Colors.lime.shade800,
             child: const TrendRankingBars(),
           ),
 
           TableCard(
             title: 'Reference: How to read the index',
+            tip: vegetationCoverTip(),
             color: Colors.brown.shade600,
             child: gridTable(
               headers: const ['Index', 'Cover', 'Colour'],
@@ -118,12 +124,14 @@ class VegetationPage extends StatelessWidget {
           ),
           TableCard(
             title: 'Chart: How to read the index (Syncfusion)',
+            tip: vegetationCoverTip(),
             color: Colors.brown.shade600,
             child: const IndexCoverDonut(),
           ),
 
           TableCard(
             title: 'Canvas chart: choose data and how many points to plot',
+            tip: vegetationCanvasTip(),
             color: green,
             child: DataCanvasChart(
               fileName: 'vegetation',

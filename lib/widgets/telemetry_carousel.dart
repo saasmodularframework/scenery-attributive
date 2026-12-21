@@ -1,12 +1,17 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_carousel_widget/flutter_carousel_widget.dart';
 
+import 'structured_table.dart' show TableTipButton;
+
+import '../data/chart_tips.dart';
 import '../data/telemetry_sections.dart';
 import '../pages_registry.dart';
 
 class ClimateCarousel extends StatefulWidget {
-  const ClimateCarousel({super.key, required this.slug, required this.title, required this.icon, required this.color});
+  const ClimateCarousel({super.key, required this.slug, required this.title, required this.icon, required this.color, this.tip});
   final String slug, title;
+
+  final TableTip? tip;
   final IconData icon;
   final Color color;
 
@@ -44,6 +49,8 @@ class _ClimateCarouselState extends State<ClimateCarousel> {
                 child: Text(widget.title,
                     style: const TextStyle(color: Colors.white, fontSize: 18, fontWeight: FontWeight.w800)),
               ),
+              if (widget.tip != null) TableTipButton(color: Colors.white, tip: widget.tip!),
+              const SizedBox(width: 8),
               const Text('Open page', style: TextStyle(color: Colors.white70)),
               const Icon(Icons.chevron_right, color: Colors.white70),
             ]),
@@ -85,6 +92,15 @@ class _Slide extends StatelessWidget {
               label: Text(section.badge, style: const TextStyle(fontSize: 11)),
               backgroundColor: section.badge == 'live' ? Colors.green.shade100 : Colors.grey.shade200,
               visualDensity: VisualDensity.compact,
+            ),
+            TableTipButton(
+              color: color,
+              tip: TableTip.fromRows(
+                section.title,
+                section.columns,
+                section.rows,
+                subtitle: section.badge,
+              ),
             ),
           ]),
    

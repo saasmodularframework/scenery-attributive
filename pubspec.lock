@@ -249,6 +249,14 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "3.1.2"
+  counter_animation_enhanced:
+    dependency: "direct main"
+    description:
+      name: counter_animation_enhanced
+      sha256: e0e6da0bc791214d483375dc6fe8da1ec17724a7055b47672c7ad66c818d06a1
+      url: "https://pub.dev"
+    source: hosted
+    version: "1.0.4"
   crypto:
     dependency: "direct main"
     description:
@@ -1200,6 +1208,14 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "1.0.6"
+  mobius_carousel:
+    dependency: "direct main"
+    description:
+      name: mobius_carousel
+      sha256: "7ef3aa5d9a9b10b303da46ee6186c8a018b97e99cedf645afe258b7b9369acd1"
+      url: "https://pub.dev"
+    source: hosted
+    version: "0.3.3"
   model_viewer_plus:
     dependency: "direct main"
     description:
@@ -1457,7 +1473,7 @@ packages:
     source: hosted
     version: "1.1.1"
   remixicon:
-    dependency: transitive
+    dependency: "direct main"
     description:
       name: remixicon
       sha256: "4b8e334b78b0fbf05fb7abe1b48f3c3df9e4a11ab767e3f3e7f1cc36dc1e046e"
@@ -1869,6 +1885,14 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "1.0.2"
+  tooltip_card:
+    dependency: "direct main"
+    description:
+      name: tooltip_card
+      sha256: "5aab52e2004b1569aac58615c46c7bf67e4914e212e2bcd04f84e20be1ab487b"
+      url: "https://pub.dev"
+    source: hosted
+    version: "2.9.0"
   two_dimensional_scrollables:
     dependency: transitive
     description:

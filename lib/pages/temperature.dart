@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../data/chart_tips.dart';
 import '../data/telemetry_datasets.dart';
 import '../l10n/app_strings.dart';
 import '../widgets/telemetry_widgets.dart';
@@ -34,6 +35,7 @@ class TemperaturePage extends StatelessWidget {
 
           TableCard(
             title: 'Temperature anomaly chart (canvas)',
+            tip: temperatureCanvasTip(),
             color: red,
             note: '*2020s = 2020-2025 only. Base period 1951-1980. Pick a data set, chart type, line style, color and density, '
                 'then draw on the canvas and export it as a PNG (downloaded automatically).',
